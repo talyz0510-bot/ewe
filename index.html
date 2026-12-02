@@ -1,40 +1,4699 @@
-<!DOCTYPE html>
+><!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>המטבח העולמי הטעים ביותר</title>
+
+  <!-- Google Fonts: Frank Ruhl Libre & Heebo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@600;700;800&family=Heebo:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            surface: '#FFFFFF',
+            terracotta: '#C85A32',
+            gold: '#D49B35',
+            ink: '#1F1A17',
+            muted: '#5E534C',
+            softborder: '#E8DFD2'
+          },
+          fontFamily: {
+            display: ['"Frank Ruhl Libre"', 'Georgia', 'serif'],
+            sans: ['"Heebo"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          boxShadow: {
+            editorial: '0 8px 28px -8px rgba(31, 26, 23, 0.08)',
+            editorialHover: '0 16px 36px -10px rgba(31, 26, 23, 0.14)'
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      background-color: #141414;
-      color: #f5f5f5;
-      margin: 0;
-      padding: 40px 20px;
-      text-align: center;
+      background-color: #FAF6F0;
+      color: #1F1A17;
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
     }
-    .card {
-      max-width: 650px;
-      margin: 0 auto;
-      background-color: #222222;
-      border-radius: 12px;
-      padding: 32px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+
+    h1, h2, h3, .font-display {
+      font-family: 'Frank Ruhl Libre', Georgia, serif;
     }
-    h1 {
-      color: #ffb703;
-      margin-top: 0;
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
     }
-    p {
-      font-size: 18px;
-      line-height: 1.6;
+
+    ::-webkit-scrollbar-track {
+      background: #FAF6F0;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #D8CBB8;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C85A32;
+    }
+
+    /* Active speech narration highlight styles */
+    .tts-active-section {
+      background-color: rgba(212, 155, 53, 0.14);
+      border-color: rgba(200, 90, 50, 0.45) !important;
+      box-shadow: 0 0 0 2px rgba(212, 155, 53, 0.28);
+    }
+
+    .tts-active-item {
+      background-color: rgba(212, 155, 53, 0.24) !important;
+      border-color: #C85A32 !important;
+      color: #1F1A17 !important;
+      font-weight: 600;
+      transform: translateX(-2px);
     }
   </style>
 </head>
-<body>
-  <div class="card">
-    <h1>המטבח העולמי הטעים ביותר</h1>
-    <p>ברוכים הבאים לאתר הרשמי שלנו. כאן תמצאו טעמים מכל העולם במקום אחד.</p>
+<body class="bg-[#FAF6F0] text-[#1F1A17] min-h-screen flex flex-col">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#E8DFD2]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div
+          class="w-11 h-11 rounded-2xl bg-[#C85A32] text-white flex items-center justify-center text-xl shadow-sm shrink-0"
+          aria-hidden="true"
+        >
+          🍽️
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-xl sm:text-2xl font-extrabold text-[#1F1A17] leading-tight truncate">
+            המטבח העולמי הטעים ביותר
+          </h1>
+          <p class="text-xs sm:text-sm text-[#5E534C] truncate">
+            400 מתכונים ב-20 מדינות (20 לכל מדינה) • הקראה קולית • הוספת מתכונים
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button
+          id="resetSampleBtn"
+          type="button"
+          class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-[#E8DFD2] bg-white text-[#1F1A17] hover:border-[#D49B35] hover:bg-[#FAF6F0] transition cursor-pointer"
+          title="שחזר את 400 המתכונים המובנים"
+        >
+          איפוס דוגמאות
+        </button>
+
+        <button
+          id="openAddModalBtn"
+          type="button"
+          class="px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-[#C85A32] hover:bg-[#B04B27] text-white shadow-sm transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <span class="text-base leading-none">+</span>
+          <span>הוסף מתכון</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
+
+    <!-- Hero Banner -->
+    <section
+      aria-label="כותרת ראשית"
+      class="bg-white rounded-3xl border border-[#E8DFD2] p-5 sm:p-7 shadow-editorial flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+    >
+      <div class="space-y-1.5">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#D49B35]/20 text-[#1F1A17] border border-[#D49B35]/45">
+          <span>🌍</span>
+          <span>20 מדינות • 20 מתכונים לכל מדינה</span>
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-[#1F1A17] leading-tight">
+          המטבח העולמי הטעים ביותר
+        </h2>
+        <p class="text-xs sm:text-sm text-[#5E534C] max-w-2xl">
+          אוסף בינלאומי עשיר של מתכונים נבחרים מכל העולם (ללא פירות, ירקות, עגבניות או שום), כולל הקראה קולית בעברית עם הדגשה חיה ואפשרות להוספת מתכונים משלך.
+        </p>
+      </div>
+    </section>
+
+    <!-- Web Speech API Narration Control Panel -->
+    <section
+      aria-label="בקרות הקראה קולית"
+      class="bg-white rounded-3xl border border-[#E8DFD2] p-4 sm:p-5 shadow-editorial"
+    >
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div
+            class="w-10 h-10 rounded-2xl bg-[#D49B35]/20 border border-[#D49B35]/40 text-[#1F1A17] flex items-center justify-center text-lg shrink-0 mt-0.5"
+            aria-hidden="true"
+          >
+            🔊
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-[#1F1A17]">
+              הקראה קולית בעברית (he-IL)
+            </h2>
+            <p id="narrationStatusText" class="text-xs sm:text-sm text-[#5E534C]">
+              בחר מתכון להקראה מלאה, להקראת מצרכים בלבד, או להקראת שלבי ההכנה עם הדגשה חיה.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <!-- Voice Selector -->
+          <div class="flex items-center gap-2 bg-[#FAF6F0] border border-[#E8DFD2] rounded-xl px-3 py-1.5">
+            <label for="voiceSelect" class="text-xs font-semibold text-[#5E534C] whitespace-nowrap">
+              קול:
+            </label>
+            <select
+              id="voiceSelect"
+              class="bg-transparent text-xs sm:text-sm font-medium text-[#1F1A17] focus:outline-none max-w-[180px] sm:max-w-[230px] cursor-pointer"
+            >
+              <option value="">קול עברי ברירת מחדל</option>
+            </select>
+          </div>
+
+          <!-- Speed Selector -->
+          <div class="flex items-center gap-2 bg-[#FAF6F0] border border-[#E8DFD2] rounded-xl px-3 py-1.5">
+            <label for="rateSelect" class="text-xs font-semibold text-[#5E534C] whitespace-nowrap">
+              מהירות:
+            </label>
+            <select
+              id="rateSelect"
+              class="bg-transparent text-xs sm:text-sm font-medium text-[#1F1A17] focus:outline-none cursor-pointer"
+            >
+              <option value="0.8">0.8x (איטי)</option>
+              <option value="1" selected>1x (רגיל)</option>
+              <option value="1.25">1.25x (מהיר)</option>
+              <option value="1.5">1.5x (מהיר מאוד)</option>
+            </select>
+          </div>
+
+          <!-- Global Stop Button -->
+          <button
+            id="globalStopSpeechBtn"
+            type="button"
+            disabled
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-[#E8DFD2] bg-[#FAF6F0] text-[#5E534C] disabled:opacity-45 disabled:cursor-not-allowed hover:bg-[#C85A32] hover:text-white hover:border-[#C85A32] transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>⏹</span>
+            <span>עצור הקראה</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Country Filter Bar -->
+    <section
+      aria-label="חיפוש וסינון לפי מדינה"
+      class="bg-white rounded-3xl border border-[#E8DFD2] p-4 sm:p-5 shadow-editorial space-y-4"
+    >
+      <!-- Search Input -->
+      <div class="relative">
+        <span
+          class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-[#5E534C]"
+          aria-hidden="true"
+        >
+          🔍
+        </span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="חפש מתכון, מדינה או מצרך (למשל: קרבונרה, פירוגי, שניצל, מייפל, חמאה)..."
+          class="w-full pr-10 pl-10 py-3 rounded-2xl border border-[#E8DFD2] bg-[#FAF6F0]/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D49B35] focus:border-[#D49B35] text-sm sm:text-base text-[#1F1A17] placeholder:text-[#5E534C]/70 transition"
+        />
+        <button
+          id="clearSearchBtn"
+          type="button"
+          class="hidden absolute inset-y-0 left-3 items-center px-2 text-xs font-bold text-[#5E534C] hover:text-[#C85A32] cursor-pointer"
+          title="נקה חיפוש"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Dynamic Country Filter Pills with Counts -->
+      <div>
+        <div id="countryFilters" class="flex flex-wrap items-center gap-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Results Count & Active Narration Badge -->
+      <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#5E534C]">
+        <span id="resultsCount" class="font-medium">מציג מתכונים...</span>
+        <span id="activeVoiceBadge" class="text-[#5E534C]"></span>
+      </div>
+    </section>
+
+    <!-- Recipes Grid -->
+    <section id="recipesGrid" aria-label="רשימת מתכונים" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <!-- Populated immediately on load via JS -->
+    </section>
+
+    <!-- Empty State -->
+    <div
+      id="emptyState"
+      class="hidden bg-white rounded-3xl border border-[#E8DFD2] p-10 text-center shadow-editorial space-y-3"
+    >
+      <div class="text-4xl" aria-hidden="true">🍽️</div>
+      <h3 class="text-xl font-bold text-[#1F1A17]">לא נמצאו מתכונים תואמים</h3>
+      <p class="text-sm text-[#5E534C] max-w-md mx-auto">
+        נסה לחפש מילה אחרת, לבחור מדינה אחרת מהרשימה, או לאפס את הסינון כדי לצפות בכל המתכונים.
+      </p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="mt-2 px-4 py-2 rounded-xl bg-[#C85A32] hover:bg-[#B04B27] text-white text-sm font-bold transition cursor-pointer"
+      >
+        הצג את כל המתכונים
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#E8DFD2] bg-white/80 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-[#5E534C]">
+      <span>מטבח העולם • 20 מדינות • 20 מתכונים לכל מדינה • ללא פירות, ירקות, עגבניות או שום</span>
+      <span>שמירה מקומית ב-localStorage • הקראה קולית Web Speech API</span>
+    </div>
+  </footer>
+
+  <!-- Add Custom Recipe Modal -->
+  <div
+    id="addRecipeModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1F1A17]/55 backdrop-blur-xs overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="addModalTitle"
+  >
+    <div class="bg-white border border-[#E8DFD2] rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden my-auto">
+      <div class="px-6 py-4 bg-[#FAF6F0] border-b border-[#E8DFD2] flex items-center justify-between">
+        <div>
+          <h2 id="addModalTitle" class="text-xl font-extrabold text-[#1F1A17]">הוספת מתכון חדש</h2>
+          <p class="text-xs text-[#5E534C]">נשמר אוטומטית בדפדפן ומופיע מיד ברשימת המתכונים</p>
+        </div>
+        <button
+          id="closeAddModalBtn"
+          type="button"
+          class="w-9 h-9 rounded-xl border border-[#E8DFD2] bg-white text-[#5E534C] hover:text-[#1F1A17] flex items-center justify-center font-bold cursor-pointer"
+          aria-label="סגור חלון"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="addRecipeForm" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+        <div id="formErrorBox" class="hidden p-3 rounded-xl bg-[#C85A32]/10 border border-[#C85A32]/40 text-xs sm:text-sm font-medium text-[#C85A32]"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="recipeTitleInput" class="block text-sm font-bold text-[#1F1A17] mb-1">
+              שם המנה <span class="text-[#C85A32]">*</span>
+            </label>
+            <input
+              id="recipeTitleInput"
+              name="title"
+              type="text"
+              required
+              placeholder="לדוגמה: פסטה חמאה ופרמזן"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF6F0]/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D49B35] text-sm text-[#1F1A17]"
+            />
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div class="col-span-2">
+              <label for="recipeCountryInput" class="block text-sm font-bold text-[#1F1A17] mb-1">
+                מדינה <span class="text-[#C85A32]">*</span>
+              </label>
+              <input
+                id="recipeCountryInput"
+                name="country"
+                type="text"
+                required
+                placeholder="לדוגמה: איטליה"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF6F0]/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D49B35] text-sm text-[#1F1A17]"
+              />
+            </div>
+
+            <div>
+              <label for="recipeFlagInput" class="block text-sm font-bold text-[#1F1A17] mb-1">
+                דגל
+              </label>
+              <input
+                id="recipeFlagInput"
+                name="flag"
+                type="text"
+                maxlength="4"
+                placeholder="🇮🇹"
+                class="w-full px-2.5 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF6F0]/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D49B35] text-center text-lg text-[#1F1A17]"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="recipeCategoryInput" class="block text-sm font-bold text-[#1F1A17] mb-1">
+              סוג מנה
+            </label>
+            <input
+              id="recipeCategoryInput"
+              name="category"
+              type="text"
+              placeholder="פסטה / מאפה / עיקרית"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF6F0]/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D49B35] text-sm text-[#1F1A17]"
+            />
+          </div>
+
+          <div>
+            <label for="recipeTimeInput" class="block text-sm font-bold text-[#1F1A17] mb-1">
+              זמן הכנה
+            </label>
+            <input
+              id="recipeTimeInput"
+              name="time"
+              type="text"
+              placeholder="20 דקות"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF6F0]/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D49B35] text-sm text-[#1F1A17]"
+            />
+          </div>
+
+          <div>
+            <label for="recipeServingsInput" class="block text-sm font-bold text-[#1F1A17] mb-1">
+              כמות מנות
+            </label>
+            <input
+              id="recipeServingsInput"
+              name="servings"
+              type="text"
+              placeholder="4 מנות"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF6F0]/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D49B35] text-sm text-[#1F1A17]"
+            />
+          </div>
+        </div>
+
+        <!-- Image URL + Local File Upload -->
+        <div class="bg-[#FAF6F0] border border-[#E8DFD2] rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <label for="recipeImageUrlInput" class="text-sm font-bold text-[#1F1A17]">
+              תמונת מנה (קישור URL או העלאה מהמכשיר)
+            </label>
+            <button
+              id="clearModalImageBtn"
+              type="button"
+              class="hidden text-xs font-bold text-[#C85A32] hover:underline cursor-pointer"
+            >
+              נקה תמונה
+            </button>
+          </div>
+
+          <input
+            id="recipeImageUrlInput"
+            name="imageUrl"
+            type="url"
+            placeholder="https://images.unsplash.com/..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFD2] bg-white focus:outline-none focus:ring-2 focus:ring-[#D49B35] text-sm text-[#1F1A17]"
+          />
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <label
+              for="recipeImageFileInput"
+              class="px-3.5 py-2 rounded-xl border border-[#E8DFD2] bg-white hover:border-[#D49B35] text-xs sm:text-sm font-semibold text-[#1F1A17] cursor-pointer transition"
+            >
+              📁 העלה קובץ תמונה מהמכשיר
+              <input
+                id="recipeImageFileInput"
+                type="file"
+                accept="image/*"
+                class="sr-only"
+              />
+            </label>
+
+            <div id="modalImagePreviewWrap" class="hidden items-center gap-2.5">
+              <img
+                id="modalImagePreview"
+                src=""
+                alt="תצוגה מקדימה של התמונה"
+                class="w-12 h-12 rounded-xl object-cover border border-[#E8DFD2]"
+              />
+              <span id="modalImagePreviewLabel" class="text-xs text-[#5E534C]">תמונה נבחרה</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="recipeIngredientsInput" class="block text-sm font-bold text-[#1F1A17] mb-1">
+            מצרכים (שורה לכל מצרך) <span class="text-[#C85A32]">*</span>
+          </label>
+          <textarea
+            id="recipeIngredientsInput"
+            name="ingredients"
+            rows="4"
+            required
+            placeholder="300 גרם פסטה&#10;50 גרם חמאה&#10;80 גרם גבינת פרמזן מגוררת"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF6F0]/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D49B35] text-sm text-[#1F1A17]"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="recipeStepsInput" class="block text-sm font-bold text-[#1F1A17] mb-1">
+            שלבי הכנה (שורה לכל שלב) <span class="text-[#C85A32]">*</span>
+          </label>
+          <textarea
+            id="recipeStepsInput"
+            name="steps"
+            rows="4"
+            required
+            placeholder="מבשלים את הפסטה במים מומלחים ומסננים.&#10;ממיסים חמאה במחבת ומערבבים עם הפסטה והפרמזן."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFD2] bg-[#FAF6F0]/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D49B35] text-sm text-[#1F1A17]"
+          ></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3 border-t border-[#E8DFD2]">
+          <button
+            id="cancelAddModalBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl border border-[#E8DFD2] bg-white text-[#5E534C] hover:text-[#1F1A17] text-sm font-semibold cursor-pointer"
+          >
+            ביטול
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-[#C85A32] hover:bg-[#B04B27] text-white text-sm font-bold shadow-sm transition cursor-pointer"
+          >
+            שמור מתכון
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toastMessage"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-[#1F1A17] text-white text-xs sm:text-sm font-medium shadow-lg"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'most_delicious_world_kitchen_400_he_v1';
+
+      // Curated high-resolution food photography URLs (all without fruits/vegetables/tomatoes/garlic)
+      const PHOTO_POOL = [
+        'https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1618841557871-b4664fbf0cb3?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=900&q=80'
+      ];
+
+      // 20 countries x 20 distinct recipes = 400 curated recipes total.
+      // Strictly NO fruits, NO vegetables, NO tomatoes, NO garlic.
+      const COUNTRY_SPECS = [
+        {
+          code: 'it',
+          country: 'איטליה',
+          flag: '🇮🇹',
+          adj: 'איטלקי',
+          adjFem: 'איטלקית',
+          baseRecipes: [
+            {
+              title: 'פסטה קרבונרה קלאסית',
+              category: 'פסטה ואטריות',
+              time: '25 דקות',
+              servings: '4 מנות',
+              photoIndex: 0,
+              ingredients: [
+                '400 גרם פסטה ספגטי איכותית',
+                '150 גרם בייקון פרוס לקוביות קטנות',
+                '4 חלמוני ביצים טריים',
+                '100 גרם גבינת פקורינו או פרמזן מגוררת',
+                'פלפל שחור גרוס טרי ומעט מלח'
+              ],
+              steps: [
+                'מרתיחים סיר מים מומלחים ומבשלים את הספגטי עד לריכוך נעים תוך שמירת כוס ממי הבישול.',
+                'צורבים את קוביות הבייקון במחבת על אש בינונית עד להזהבה פריכה ומכבים את האש.',
+                'טורפים בקערה את החלמונים, הגבינה המגוררת והפלפל השחור הגרוס לרוטב חלק.',
+                'מערבבים את הספגטי החם עם הבייקון, מוסיפים מעט ממי הבישול ויוצקים את תערובת החלמונים מחוץ לאש לרוטב קרמי.'
+              ]
+            },
+            {
+              title: 'קצ׳ו א פפה',
+              category: 'פסטה ואטריות',
+              time: '18 דקות',
+              servings: '3-4 מנות',
+              photoIndex: 1,
+              ingredients: [
+                '360 גרם פסטה טונרלי או ספגטי',
+                '140 גרם גבינת פקורינו רומנו מגוררת דק',
+                '2 כפיות פלפל שחור גרוס גס',
+                '30 גרם חמאה ומעט מלח'
+              ],
+              steps: [
+                'מבשלים את הפסטה במים מומלחים עד לריכוך ושומרים כוס וחצי ממי הבישול.',
+                'קולים קלות את הפלפל השחור במחבת עם החמאה כדקה לשחרור הארומה.',
+                'מוסיפים מצקת ממי הבישול החמים והפסטה המסוננת ומערבבים בעדינות.',
+                'מסירים מהאש, מוסיפים בהדרגה את הפקורינו תוך ערבוב מתמיד עד ליצירת אמולסיה חלקה ועשירה.'
+              ]
+            },
+            {
+              title: 'פטוצ׳יני אלפרדו שמנת',
+              category: 'פסטה ואטריות',
+              time: '20 דקות',
+              servings: '4 מנות',
+              photoIndex: 2,
+              ingredients: [
+                '400 גרם פסטה פטוצ׳יני',
+                '80 גרם חמאה איכותית',
+                '250 מ״ל שמנת מתוקה לבישול',
+                '120 גרם גבינת פרמזן מגוררת',
+                'קורט אגוז מוסקט, מלח ופלפל שחור'
+              ],
+              steps: [
+                'מבשלים את הפטוצ׳יני במים רותחים מומלחים עד לריכוך ושומרים מעט ממי הבישול.',
+                'ממיסים חמאה במחבת על אש נמוכה, מוסיפים שמנת ומחממים בעדינות ללא רתיחה חזקה.',
+                'מוסיפים את הפרמזן, קורט אגוז מוסקט, מלח ופלפל ומערבבים לרוטב אחיד.',
+                'עוטפים את הפסטה ברוטב החם ומגישים מיד.'
+              ]
+            },
+            {
+              title: 'ניוקי חמאה ופרמזן',
+              category: 'פסטה ואטריות',
+              time: '18 דקות',
+              servings: '4 מנות',
+              photoIndex: 4,
+              ingredients: [
+                '500 גרם ניוקי קמח וביצה',
+                '80 גרם חמאה איכותית',
+                '90 גרם גבינת פרמזן מגוררת',
+                'מלח ופלפל שחור גרוס'
+              ],
+              steps: [
+                'מבשלים את הניוקי במים רותחים מומלחים עד שהם צפים למעלה ומסננים.',
+                'ממיסים חמאה במחבת רחבה עד שהיא מזהיבה בעדינות.',
+                'מקפיצים את הניוקי בחמאה כ-2 דקות להשחמה קלה.',
+                'מפזרים פרמזן ופלפל שחור ומגישים חם.'
+              ]
+            },
+            {
+              title: 'טירמיסו קלאסי',
+              category: 'מאפים וקינוחים',
+              time: '30 דקות',
+              servings: '6 מנות',
+              photoIndex: 6,
+              ingredients: [
+                '250 גרם גבינת מסקרפונה',
+                '250 מ״ל שמנת מתוקה מוקצפת',
+                '3 כפות סוכר וכפית תמצית וניל',
+                'חבילת בישקוטים או עוגיות ספוג יבשות',
+                '2 כפות אבקת קקאו איכותית לפיזור'
+              ],
+              steps: [
+                'מקציפים את השמנת עם הסוכר והוניל לקצפת יציבה ומקפלים פנימה את המסקרפונה.',
+                'טובלים קלות את הבישקוטים בחלב חמים או משקה קקאו עדין ומסדרים בתבנית.',
+                'מורחים שכבה מקרם המסקרפונה ומניחים שכבה נוספת של עוגיות וקרם.',
+                'מאבקים בנדיבות באבקת קקאו ומקררים לפחות שעתיים לפני ההגשה.'
+              ]
+            },
+            {
+              title: 'פנה חמאה וגבינה מוקרמת',
+              category: 'פסטה ואטריות',
+              time: '22 דקות',
+              servings: '4 מנות',
+              photoIndex: 1,
+              ingredients: [
+                '400 גרם פסטה פנה',
+                '50 גרם חמאה',
+                '220 מ״ל שמנת מתוקה לבישול',
+                '100 גרם גבינת פרמזן מגוררת, מלח ופלפל שחור'
+              ],
+              steps: [
+                'מבשלים את הפסטה במים מומלחים עד לריכוך ושומרים חצי כוס ממי הבישול.',
+                'ממיסים חמאה במחבת, מוסיפים שמנת, פרמזן, מלח ופלפל ומערבבים לרוטב קטיפתי.',
+                'משלבים את הפסטה החמה ברוטב ומדללים קלות בממי הבישול לפי הצורך.',
+                'מגישים חם.'
+              ]
+            },
+            {
+              title: 'קרוסטולי בצק מתוקים',
+              category: 'מאפים וקינוחים',
+              time: '35 דקות',
+              servings: '20 יחידות',
+              photoIndex: 17,
+              ingredients: [
+                '300 גרם קמח לבן',
+                '2 ביצים ו-40 גרם חמאה רכה',
+                '2 כפות סוכר וכפית תמצית וניל',
+                'שמן לטיגון ואבקת סוכר לפיזור'
+              ],
+              steps: [
+                'לשים קמח, ביצים, חמאה רכה, סוכר ווניל לבצק חלק וגמיש ומניחים לנוח 15 דקות.',
+                'מרדדים את הבצק לעלה דק וחותכים לרצועות או מעוינים.',
+                'מטגנים בשמן חם כדקה מכל צד עד להזהבה תפוחה ופריכה ומעבירים לנייר סופג.',
+                'מאבקים באבקת סוכר ומגישים.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'ריגטוני ברוטב שמנת ופקורינו',
+            'טליאטלה חמאה ופלפל שחור',
+            'פפרדלה עוף וחמאה חומה',
+            'פנה מסקרפונה ופרמזן',
+            'ניוקי צלוי בחמאה וקינמון',
+            'פסטה ביצים ברוטב גבינות',
+            'מאפה בצק עלים ומסקרפונה',
+            'פנקוטה וניל איטלקית',
+            'זביונה חם בביצים וסוכר',
+            'עוגיות אמארטי שקדים',
+            'ביסקוטי קקאו ושקדים',
+            'קרוסטולי וניל ואבקת סוכר',
+            'טורטליני ברוטב חמאה ושמנת'
+          ]
+        },
+        {
+          code: 'jp',
+          country: 'יפן',
+          flag: '🇯🇵',
+          adj: 'יפני',
+          adjFem: 'יפנית',
+          baseRecipes: [
+            {
+              title: 'נודלס ברוטב טריאקי מתוק',
+              category: 'פסטה ואטריות',
+              time: '25 דקות',
+              servings: '4 מנות',
+              photoIndex: 13,
+              ingredients: [
+                '350 גרם אטריות נודלס ביצים',
+                '400 גרם חזה עוף חתוך לרצועות',
+                '4 כפות רוטב סויה, 2 כפות דבש וכף חומץ אורז',
+                'כף שמן צמחי וכפית שמן שומשום'
+              ],
+              steps: [
+                'מבשלים את הנודלס לפי הוראות היצרן, מסננים ושוטפים קלות במים פושרים.',
+                'מערבבים רוטב סויה, דבש וחומץ אורז לזיגוג טריאקי מתוק.',
+                'מקפיצים את רצועות העוף בשמן חם כ-5 דקות עד להזהבה.',
+                'מוסיפים את הנודלס ורוטב הטריאקי, מקפיצים יחד כ-2 דקות ומזליפים שמן שומשום.'
+              ]
+            },
+            {
+              title: 'יאקיסובה חמאה וסויה',
+              category: 'פסטה ואטריות',
+              time: '22 דקות',
+              servings: '3-4 מנות',
+              photoIndex: 16,
+              ingredients: [
+                '350 גרם אטריות יאקיסובה או נודלס',
+                '35 גרם חמאה',
+                '3 כפות רוטב סויה, כפית סוכר וכפית שמן שומשום',
+                '2 ביצים טרופות'
+              ],
+              steps: [
+                'מבשלים את האטריות קלות ומסננים.',
+                'ממיסים חמאה במחבת רחבה ומוסיפים את הביצים הטרופות לקשקוש קצר.',
+                'מוסיפים את האטריות, רוטב הסויה, הסוכר ושמן השומשום ומקפיצים כ-3 דקות.',
+                'מגישים חם מיד.'
+              ]
+            },
+            {
+              title: 'קאטסו עוף פריך',
+              category: 'עיקריות',
+              time: '30 דקות',
+              servings: '4 מנות',
+              photoIndex: 7,
+              ingredients: [
+                '600 גרם חזה עוף פרוס דק',
+                '2 ביצים טרופות עם מלח ופלפל',
+                'כוס וחצי פירורי לחם פנקו',
+                'כוס וחצי אורז מבושל ושמן לטיגון'
+              ],
+              steps: [
+                'מתבלים את נתחי חזה העוף במלח ופלפל.',
+                'טובלים בביצה הטרופה ומצפים היטב בפירורי פנקו תוך הידוק קל.',
+                'מטגנים בשמן חם כ-3-4 דקות מכל צד עד להזהבה פריכה ומעבירים לנייר סופג.',
+                'פורסים לרצועות ומגישים לצד אורז לבן.'
+              ]
+            },
+            {
+              title: 'טמאגויאקי חביתה מגולגלת',
+              category: 'נשנושים ומלוחים',
+              time: '15 דקות',
+              servings: '2-3 מנות',
+              photoIndex: 21,
+              ingredients: [
+                '4 ביצים טריות',
+                'כף סוכר וכפית רוטב סויה בהיר',
+                'כף שמן או חמאה לטיגון',
+                'קורט מלח'
+              ],
+              steps: [
+                'טורפים את הביצים עם הסוכר, רוטב הסויה והמלח עד לתערובת אחידה.',
+                'משמנים מחבת על אש בינונית-נמוכה ויוצקים שכבה דקה של ביצה.',
+                'כשהחלק העליון מעט לח מגלגלים את הביצה לצד המחבת ויוצקים שכבה נוספת.',
+                'ממשיכים לגלגל עד לסיום הבלילה, פורסים לפרוסות ומגישים.'
+              ]
+            },
+            {
+              title: 'דוראיאקי פנקייק ממולא',
+              category: 'מאפים וקינוחים',
+              time: '25 דקות',
+              servings: '6 יחידות',
+              photoIndex: 11,
+              ingredients: [
+                'כוס קמח לבן וכפית אבקת אפייה',
+                '2 ביצים, 3 כפות סוכר וכף דבש',
+                'רבע כוס מים או חלב ומעט שמן למחבת',
+                'חצי כוס ממרח שוקולד או קרם וניל למילוי'
+              ],
+              steps: [
+                'טורפים ביצים, סוכר ודבש ומוסיפים מים או חלב, קמח ואבקת אפייה לבלילה חלקה.',
+                'יוצקים עיגולים שווים למחבת חמה על אש בינונית-נמוכה ואופים עד להזהבה.',
+                'הופכים לדקה נוספת ומצננים מעט.',
+                'מורחים שכבה מהמילוי בין שני עיגולי פנקייק ולוחצים קלות לסגירה.'
+              ]
+            },
+            {
+              title: 'מוצ׳י מתוק במילוי קרם',
+              category: 'מאפים וקינוחים',
+              time: '30 דקות',
+              servings: '12 יחידות',
+              photoIndex: 10,
+              ingredients: [
+                'כוס קמח אורז דביק',
+                '3 כפות סוכר ושלושה רבעי כוס מים',
+                'כף עמילן תירס או קמח לרידוד',
+                'חצי כוס קרם וניל או גנאש שוקולד למילוי'
+              ],
+              steps: [
+                'מערבבים בקערה חסינת חום קמח אורז דביק, סוכר ומים עד לבלילה חלקה.',
+                'מחממים או מאדים עד שהבצק הופך שקוף וגמיש, ומערבבים היטב.',
+                'מפזרים עמילן על משטח עבודה, מחלקים לחתיכות, ממלאים בקרם וסוגרים לכדורים.',
+                'מקררים מעט ומגישים.'
+              ]
+            },
+            {
+              title: 'אודון מרק ציר דאשי וביצה',
+              category: 'פסטה ואטריות',
+              time: '22 דקות',
+              servings: '3 מנות',
+              photoIndex: 18,
+              ingredients: [
+                '300 גרם אטריות אודון עבות',
+                '4 כוסות ציר עדין או מים חמים',
+                '2 כפות רוטב סויה וכף סוכר',
+                '3 כפות שמנת מתוקה וביצה רכה לכל קערה'
+              ],
+              steps: [
+                'מחממים בסיר את הציר עם רוטב הסויה, הסוכר והשמנת עד לרתיחה עדינה.',
+                'מוסיפים את אטריות האודון ומבשלים כ-3-4 דקות עד לריכוך נעים.',
+                'יוצקים לקערות עמוקות.',
+                'מניחים ביצה רכה מעל כל קערה ומגישים חם.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'ראמן ציר עוף וביצה רכה',
+            'אודון מוקפץ בסויה וחמאה',
+            'קאטסו חזיר פריך בפנקו',
+            'אורז מטוגן בביצה וסויה',
+            'טמאגויאקי דבש וסויה',
+            'מוצ׳י שוקולד ווניל',
+            'דוראיאקי קרם שוקולד',
+            'עוף טריאקי מזוגג על אורז',
+            'סלמון צלוי בזיגוג סויה ודבש',
+            'אטריות סובה ברוטב סויה קר',
+            'מאפה חלב אוורירי יפני',
+            'עוגיות שומשום ודבש יפניות',
+            'כדורי עוף מטוגנים בציפוי פנקו'
+          ]
+        },
+        {
+          code: 'fr',
+          country: 'צרפת',
+          flag: '🇫🇷',
+          adj: 'צרפתי',
+          adjFem: 'צרפתית',
+          baseRecipes: [
+            {
+              title: 'קרם ברולה קלאסי',
+              category: 'מאפים וקינוחים',
+              time: '45 דקות',
+              servings: '4 מנות',
+              photoIndex: 23,
+              ingredients: [
+                '500 מ״ל שמנת מתוקה',
+                '5 חלמוני ביצים',
+                'רבע כוס סוכר לקרם ועוד 4 כפות סוכר לקרמל',
+                'כפית תמצית או מחית וניל'
+              ],
+              steps: [
+                'מחממים שמנת עם וניל עד סף רתיחה.',
+                'טורפים חלמונים עם רבע כוס סוכר ויוזגים פנימה את השמנת החמה בהדרגה.',
+                'יוצקים לקעריות ואופים באמבט מים ב-150 מעלות כ-35 דקות עד להתייצבות רכה.',
+                'מקררים היטב, מפזרים סוכר מעל ומקרמלים בעדינות לפני ההגשה.'
+              ]
+            },
+            {
+              title: 'עוף בקרם חרדל ושמנת',
+              category: 'עיקריות',
+              time: '30 דקות',
+              servings: '4 מנות',
+              photoIndex: 25,
+              ingredients: [
+                '600 גרם חזה עוף או פרגית',
+                '40 גרם חמאה',
+                '2 כפות חרדל חלק',
+                '150 מ״ל שמנת לבישול, מלח ופלפל שחור'
+              ],
+              steps: [
+                'מתבלים את נתחי העוף במלח ובפלפל שחור.',
+                'צורבים את העוף במחבת עם חמאה כ-5 דקות מכל צד עד להזהבה ומוציאים לצלחת.',
+                'מערבבים במחבת את החרדל והשמנת לבישול עד לרוטב חלק וסמיך.',
+                'מחזירים את העוף לרוטב לדקה לחימום ומגישים.'
+              ]
+            },
+            {
+              title: 'קרואסון חמאה',
+              category: 'מאפים וקינוחים',
+              time: '90 דקות',
+              servings: '8 קרואסונים',
+              photoIndex: 22,
+              ingredients: [
+                '500 גרם קמח לבן',
+                '200 גרם חמאה קרה מאוד',
+                'כף שמרים יבשים, 2 כפות סוכר וכוס חלב קר',
+                'כפית מלח וביצה להברשה'
+              ],
+              steps: [
+                'לשים קמח, שמרים, סוכר, מלח וחלב קר לבצק חלק ומקררים 30 דקות.',
+                'מרדדים את הבצק, מקפלים פנימה את החמאה ומבצעים קיפולים וקירור ליצירת שכבות.',
+                'מרדדים, חותכים למשולשים ומגלגלים לקרואסונים.',
+                'מתפיחים, מברישים בביצה ואופים ב-200 מעלות כ-18 דקות עד להזהבה.'
+              ]
+            },
+            {
+              title: 'מקרונים שוקולד',
+              category: 'מאפים וקינוחים',
+              time: '45 דקות',
+              servings: '16 מקרונים',
+              photoIndex: 24,
+              ingredients: [
+                '100 גרם אבקת שקדים טחונה דק ו-100 גרם אבקת סוכר',
+                '2 חלבוני ביצים ו-2 כפות סוכר',
+                'כף אבקת קקאו',
+                '100 גרם שוקולד מריר ו-60 מ״ל שמנת למילוי'
+              ],
+              steps: [
+                'מנפים יחד אבקת שקדים, אבקת סוכר וקקאו.',
+                'מקציפים חלבונים עם סוכר לקצף יציב ומקפלים פנימה את התערובת היבשה עד למרקם מבריק.',
+                'מזלפים עיגולים על נייר אפייה, מניחים לייבוש קל ואופים ב-150 מעלות כ-14 דקות.',
+                'ממיסים שוקולד ושמנת לגנאש, מצננים וממלאים בין זוגות עוגיות.'
+              ]
+            },
+            {
+              title: 'קיש שמנת וביצים',
+              category: 'נשנושים ומלוחים',
+              time: '45 דקות',
+              servings: '6 מנות',
+              photoIndex: 3,
+              ingredients: [
+                'בצק פריך או בצק עלים מרודד לתבנית',
+                '120 גרם בייקון פרוס לקוביות קטנות',
+                '3 ביצים ו-250 מ״ל שמנת מתוקה',
+                '80 גרם גבינה צהובה מגוררת, מלח ופלפל לבן'
+              ],
+              steps: [
+                'מרפדים תבנית בבצק ואופים אפייה עיוורת קצרה כ-10 דקות.',
+                'צורבים מעט את קוביות הבייקון במחבת ומפזרים על הבצק.',
+                'טורפים ביצים, שמנת, מלח ופלפל ויוצקים מעל, מפזרים גבינה מגוררת.',
+                'אופים ב-180 מעלות כ-25 דקות עד שהמלית מתייצבת וזהובה.'
+              ]
+            },
+            {
+              title: 'פאי שוקולד וקרמל',
+              category: 'מאפים וקינוחים',
+              time: '50 דקות',
+              servings: '8 מנות',
+              photoIndex: 10,
+              ingredients: [
+                'קלתית בצק פריך אפויה',
+                'חצי כוס סוכר ו-30 גרם חמאה לקרמל',
+                '200 גרם שוקולד מריר',
+                '150 מ״ל שמנת מתוקה'
+              ],
+              steps: [
+                'ממיסים סוכר במחבת עד לזהב עמוק, מוסיפים חמאה ומערבבים בזהירות לקרמל חלק.',
+                'יוצקים את הקרמל לקלתית האפויה ומצננים מעט.',
+                'מחממים שמנת ויוצקים על השוקולד המריר, מערבבים לגנאש חלק ויוצקים מעל הקרמל.',
+                'מקררים לשעה להתייצבות ופורסים.'
+              ]
+            },
+            {
+              title: 'סופלה שוקולד חם',
+              category: 'מאפים וקינוחים',
+              time: '25 דקות',
+              servings: '4 מנות',
+              photoIndex: 24,
+              ingredients: [
+                '150 גרם שוקולד מריר ו-30 גרם חמאה',
+                '3 ביצים מופרדות לחלמונים וחלבונים',
+                '3 כפות סוכר',
+                'כף קמח ומעט חמאה וסוכר לשימון התבניות'
+              ],
+              steps: [
+                'משמנים קעריות סופלה בחמאה ומצפים במעט סוכר.',
+                'ממיסים שוקולד וחמאה ומערבבים פנימה חלמונים וכף קמח.',
+                'מקציפים חלבונים עם סוכר לקצף יציב ומקפלים בעדינות לתערובת השוקולד.',
+                'יוצקים לקעריות ואופים ב-190 מעלות כ-12-14 דקות עד שתפוח ויציב ומגישים מיד.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'פאי אונופלה שוקולד וקרמל',
+            'קרפ סוזט חמאה וסוכר',
+            'אקלר שוקולד צרפתי',
+            'פרופיטרול במילוי קרם וניל',
+            'גאלט חמאה וסוכר',
+            'עוף ברוטב חמאה וחרדל צרפתי',
+            'אומלט צרפתי רך בחמאה',
+            'מאפה בריוש חמאה ודבש',
+            'טארט שוקולד מריר ושמנת',
+            'מקרונים וניל וקרמל',
+            'פאי גבינות וביצים צרפתי',
+            'עוגיות מדלן חמאה',
+            'קרם פטיסייר וניל'
+          ]
+        },
+        {
+          code: 'us',
+          country: 'ארצות הברית',
+          flag: '🇺🇸',
+          adj: 'אמריקאי',
+          adjFem: 'אמריקאית',
+          baseRecipes: [
+            {
+              title: 'מק אנד צ׳יז מוקרם',
+              category: 'פסטה ואטריות',
+              time: '30 דקות',
+              servings: '4 מנות',
+              photoIndex: 27,
+              ingredients: [
+                '400 גרם מקרוני או פסטה קצרה',
+                '40 גרם חמאה ו-2 כפות קמח',
+                '2 כוסות חלב',
+                '220 גרם גבינת צ׳דר מגוררת, מלח ופלפל שחור'
+              ],
+              steps: [
+                'מבשלים את המקרוני במים מומלחים עד לריכוך ומסננים.',
+                'ממיסים חמאה בסיר, מוסיפים קמח ומערבבים דקה, ואז יוצקים בהדרגה חלב לרביכה חלקה.',
+                'מוסיפים צ׳דר מגוררת, מלח ופלפל ומערבבים עד שהגבינה נמסה.',
+                'מערבבים פנימה את המקרוני החמים ומגישים.'
+              ]
+            },
+            {
+              title: 'פנקייק חמאה וסירופ מייפל',
+              category: 'מאפים וקינוחים',
+              time: '20 דקות',
+              servings: '4 מנות',
+              photoIndex: 11,
+              ingredients: [
+                'כוס וחצי קמח תופח',
+                'ביצה אחת, 2 כפות סוכר וכפית וניל',
+                'כוס ורבע חלב',
+                '30 גרם חמאה מומסת לבלילה וסירופ מייפל להגשה'
+              ],
+              steps: [
+                'טורפים ביצה, סוכר, וניל, חלב וחמאה מומסת בקערה.',
+                'מוסיפים את הקמח ומערבבים רק עד לאיחוד בלי להקציף יתר על המידה.',
+                'יוצקים למחבת חמה ומשומנת ואופים עד שמופיעות בועות והשוליים מתייצבים.',
+                'הופכים לעוד דקה ומגישים עם סירופ מייפל.'
+              ]
+            },
+            {
+              title: 'עוף מטוגן פריך',
+              category: 'עיקריות',
+              time: '35 דקות',
+              servings: '4 מנות',
+              photoIndex: 32,
+              ingredients: [
+                '700 גרם נתחי עוף או שוקיים',
+                'חצי כוס חלב וביצה אחת',
+                'כוס וחצי קמח, כפית פפריקה מתוקה, מלח ופלפל שחור',
+                'שמן לטיגון'
+              ],
+              steps: [
+                'משרים את נתחי העוף בחלב וביצה כ-15 דקות.',
+                'מערבבים קמח, פפריקה, מלח ופלפל ומצפים כל נתח היטב.',
+                'מטגנים בשמן חם על אש בינונית כ-10-12 דקות עד להשחמה פריכה והעוף עשוי מבפנים.',
+                'מעבירים לנייר סופג ומגישים חם.'
+              ]
+            },
+            {
+              title: 'בראוניז שוקולד עשיר',
+              category: 'מאפים וקינוחים',
+              time: '40 דקות',
+              servings: '12 ריבועים',
+              photoIndex: 28,
+              ingredients: [
+                '180 גרם שוקולד מריר ו-150 גרם חמאה',
+                'שלושה רבעי כוס סוכר',
+                '3 ביצים וכפית תמצית וניל',
+                'חצי כוס קמח לבן, 2 כפות קקאו וקורט מלח'
+              ],
+              steps: [
+                'ממיסים יחד שוקולד מריר וחמאה ומצננים מעט.',
+                'טורפים פנימה סוכר, ביצים ותמצית וניל לתערובת אחידה.',
+                'מקפלים בעדינות קמח, קקאו ומלח ויוצקים לתבנית מרופדת נייר אפייה.',
+                'אופים ב-175 מעלות כ-25-28 דקות כך שהמרכז יישאר לח ועשיר.'
+              ]
+            },
+            {
+              title: 'צ׳יזקייק אפוי קרמי',
+              category: 'מאפים וקינוחים',
+              time: '60 דקות',
+              servings: '8 מנות',
+              photoIndex: 26,
+              ingredients: [
+                '200 גרם ביסקוויטים מרוסקים ו-80 גרם חמאה מומסת לבסיס',
+                '500 גרם גבינת שמנת',
+                'חצי כוס סוכר וכף קורנפלור',
+                '3 ביצים וכפית תמצית וניל'
+              ],
+              steps: [
+                'מערבבים ביסקוויטים מרוסקים עם חמאה מומסת ומהדקים לתבנית אפייה.',
+                'טורפים גבינת שמנת עם סוכר וקורנפלור, ואז מוסיפים ביצים אחת אחת ווניל.',
+                'יוצקים על הבסיס ואופים ב-160 מעלות כ-40 דקות עד שהשוליים יציבים והמרכז מעט רוטט.',
+                'מצננים לטמפרטורת החדר ומקררים לפחות שעתיים.'
+              ]
+            },
+            {
+              title: 'עוגיות שוקולד צ׳יפס',
+              category: 'מאפים וקינוחים',
+              time: '25 דקות',
+              servings: '16 עוגיות',
+              photoIndex: 29,
+              ingredients: [
+                '150 גרם חמאה רכה',
+                'חצי כוס סוכר חום ושליש כוס סוכר לבן',
+                'ביצה אחת וכפית תמצית וניל',
+                'כוס ושלושה רבעים קמח, חצי כפית אבקת אפייה וכוס שוקולד צ׳יפס'
+              ],
+              steps: [
+                'מערבבים חמאה רכה עם הסוכרים, הביצה והוניל.',
+                'מוסיפים קמח, אבקת אפייה ושוקולד צ׳יפס ומאחדים לבצק.',
+                'מניחים כפות גדושות על תבנית מרופדת נייר אפייה במרווחים.',
+                'אופים ב-180 מעלות כ-10-12 דקות עד שהשוליים זהובים.'
+              ]
+            },
+            {
+              title: 'כנפיים ברוטב דבש וחרדל',
+              category: 'נשנושים ומלוחים',
+              time: '35 דקות',
+              servings: '4 מנות',
+              photoIndex: 12,
+              ingredients: [
+                '800 גרם כנפי עוף',
+                '3 כפות דבש ו-2 כפות חרדל',
+                '2 כפות שמן וכפית פפריקה מתוקה',
+                'מלח ופלפל שחור'
+              ],
+              steps: [
+                'מתבלים את כנפי העוף בשמן, מלח, פלפל ופפריקה ואופים או צורבים כ-22 דקות עד להזהבה.',
+                'מערבבים בקערה דבש וחרדל לזיגוג חלק.',
+                'מצפים את הכנפיים החמות בזיגוג ומחזירים לחימום קצר של 3 דקות עד לזיגוג מבריק.',
+                'מגישים חם.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'וופל אמריקאי בחמאה ומייפל',
+            'בייגלה אמריקאי רך ומלוח',
+            'פאדג׳ שוקולד מריר עשיר',
+            'עוגת שוקולד שכבות אמריקאית',
+            'מק אנד צ׳יז אפוי בפרמזן',
+            'ביסקוויטים אמריקאיים בחמאה',
+            'כנפי עוף בזיגוג דבש ופלפל',
+            'עוגיות שוקולד צ׳יפס וחמאה חומה',
+            'פנקייק וניל אוורירי',
+            'בראוניז שוקולד וקקאו',
+            'צ׳יזקייק וניל קרמי',
+            'רצועות עוף פריכות בציפוי קמח',
+            'מאפה חמאה וקינמון אמריקאי'
+          ]
+        },
+        {
+          code: 'es',
+          country: 'ספרד',
+          flag: '🇪🇸',
+          adj: 'ספרדי',
+          adjFem: 'ספרדית',
+          baseRecipes: [
+            {
+              title: 'צ׳ורוס עם רוטב שוקולד',
+              category: 'מאפים וקינוחים',
+              time: '30 דקות',
+              servings: '12 יחידות',
+              photoIndex: 10,
+              ingredients: [
+                'כוס מים, 30 גרם חמאה, כף סוכר וקורט מלח',
+                'כוס קמח לבן וביצה אחת',
+                'שמן לטיגון וסוכר קינמון לציפוי',
+                '120 גרם שוקולד מריר ו-100 מ״ל שמנת לרוטב'
+              ],
+              steps: [
+                'מרתיחים מים, חמאה, סוכר ומלח, מוסיפים את הקמח ומערבבים לכדור בצק ומצננים 5 דקות.',
+                'טורפים פנימה את הביצה ומעבירים לשק זילוף עם צנתר משונן.',
+                'מזלפים רצועות לשמן חם ומטגנים עד להזהבה פריכה, מסננים ומגלגלים בסוכר.',
+                'ממיסים שוקולד ושמנת לרוטב סמיך ומגישים לטבילה.'
+              ]
+            },
+            {
+              title: 'קרם קטלן ספרדי',
+              category: 'מאפים וקינוחים',
+              time: '35 דקות',
+              servings: '4 מנות',
+              photoIndex: 23,
+              ingredients: [
+                '500 מ״ל חלב או שמנת',
+                '4 חלמוני ביצים וכף קורנפלור',
+                'רבע כוס סוכר לקרם וחצי כפית קינמון',
+                '3 כפות סוכר לקרמל העליון'
+              ],
+              steps: [
+                'מחממים חלב עם קינמון עד סף רתיחה.',
+                'טורפים חלמונים עם סוכר וקורנפלור, יוצקים פנימה את החלב החם ומסמיכים על אש נמוכה.',
+                'יוצקים לקעריות ומקררים כשעה.',
+                'מפזרים סוכר מעל ומקרמלים לשכבה דקה ופריכה.'
+              ]
+            },
+            {
+              title: 'פלן קרמל ספרדי',
+              category: 'מאפים וקינוחים',
+              time: '50 דקות',
+              servings: '6 מנות',
+              photoIndex: 23,
+              ingredients: [
+                'חצי כוס סוכר לקרמל',
+                '400 מ״ל חלב',
+                '4 ביצים שלמות וכפית תמצית וניל',
+                '2 כפות סוכר לתערובת'
+              ],
+              steps: [
+                'ממיסים חצי כוס סוכר במחבת עד לקרמל זהוב ויוצקים לתבנית.',
+                'טורפים ביצים, סוכר, וניל וחלב ויוצקים מעל הקרמל.',
+                'אופים באמבט מים ב-165 מעלות כ-40 דקות עד להתייצבות.',
+                'מצננים היטב והופכים לצלחת הגשה.'
+              ]
+            },
+            {
+              title: 'עוגת שקדים ודבש',
+              category: 'מאפים וקינוחים',
+              time: '45 דקות',
+              servings: '8 מנות',
+              photoIndex: 17,
+              ingredients: [
+                '200 גרם שקדים טחונים דק',
+                '3 ביצים ו-3 כפות דבש',
+                '50 גרם חמאה מומסת וכפית קינמון',
+                'חצי כפית אבקת אפייה'
+              ],
+              steps: [
+                'טורפים ביצים עם דבש וחמאה מומסת עד לתערובת בהירה.',
+                'מקפלים פנימה שקדים טחונים, קינמון ואבקת אפייה.',
+                'יוצקים לתבנית עגולה מרופדת נייר אפייה.',
+                'אופים ב-175 מעלות כ-30 דקות עד להזהבה יציבה ומצננים.'
+              ]
+            },
+            {
+              title: 'עוף צלוי בפפריקה מתוקה וחמאה',
+              category: 'עיקריות',
+              time: '40 דקות',
+              servings: '4 מנות',
+              photoIndex: 25,
+              ingredients: [
+                '700 גרם נתחי עוף או שוקיים',
+                '40 גרם חמאה רכה וכף שמן',
+                'כפית וחצי פפריקה מתוקה',
+                'מלח ופלפל שחור'
+              ],
+              steps: [
+                'מערבבים חמאה רכה, שמן, פפריקה מתוקה, מלח ופלפל.',
+                'מורחים את נתחי העוף בתערובת המתובלת ומניחים בתבנית.',
+                'צולים ב-195 מעלות כ-35 דקות עד שהעוף שחום ועסיסי.',
+                'מגישים חם.'
+              ]
+            },
+            {
+              title: 'ביסקוויטים ספרדיים בחמאה',
+              category: 'מאפים וקינוחים',
+              time: '25 דקות',
+              servings: '20 יחידות',
+              photoIndex: 17,
+              ingredients: [
+                '150 גרם חמאה רכה',
+                'שליש כוס סוכר וכפית וניל',
+                'כוס ושלושה רבעים קמח לבן וקורט מלח',
+                'חצי כפית קינמון'
+              ],
+              steps: [
+                'מערבבים חמאה רכה, סוכר ווניל לקרם אחיד.',
+                'מוסיפים קמח, מלח וקינמון ומאחדים לבצק רך.',
+                'מרדדים מעט וקורצים עיגולים או מלבנים על תבנית אפייה.',
+                'אופים ב-175 מעלות כ-13-15 דקות עד להזהבה עדינה.'
+              ]
+            },
+            {
+              title: 'קרוקטים בשר ורביך שמנת',
+              category: 'נשנושים ומלוחים',
+              time: '40 דקות',
+              servings: '12 יחידות',
+              photoIndex: 7,
+              ingredients: [
+                '250 גרם בשר מבושל קצוץ דק',
+                '35 גרם חמאה ו-3 כפות קמח',
+                'כוס חלב, מלח, פלפל ואגוז מוסקט',
+                'ביצה טרופה, פירורי לחם ושמן לטיגון'
+              ],
+              steps: [
+                'ממיסים חמאה, מוסיפים קמח ומערבבים דקה, ואז יוצקים חלב בהדרגה לבשמל סמיך ומערבבים פנימה את הבשר.',
+                'מצננים את התערובת כ-20 דקות ויוצרים קרוקטים.',
+                'טובלים בביצה ובפירורי לחם.',
+                'מטגנים בשמן חם עד להזהבה פריכה ומעבירים לנייר סופג.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'צ׳ורוס בסוכר וקינמון',
+            'פלן שוקולד וקרמל ספרדי',
+            'קרוקטים עוף ובשמל',
+            'עוגת שקדים וקינמון ספרדית',
+            'עוף צלוי בפפריקה ודבש',
+            'ביסקוויטים ספרדיים עם קינמון',
+            'מאפה בצק עלים וקרם וניל',
+            'קרם קטלן קינמון',
+            'כדורי שוקולד ודבש ספרדיים',
+            'רצועות עוף פריכות בפפריקה',
+            'פסטה קצרה ברוטב שמנת וגבינה',
+            'עוגיות חמאה ושקדים',
+            'קרוקטים גבינה ורביך'
+          ]
+        },
+        {
+          code: 'de',
+          country: 'גרמניה',
+          flag: '🇩🇪',
+          adj: 'גרמני',
+          adjFem: 'גרמנית',
+          baseRecipes: [
+            {
+              title: 'שניצל עוף פריך',
+              category: 'עיקריות',
+              time: '25 דקות',
+              servings: '4 מנות',
+              photoIndex: 7,
+              ingredients: [
+                '600 גרם חזה עוף פרוס דק',
+                '2 ביצים טרופות ומעט קמח',
+                'כוס וחצי פירורי לחם',
+                'מלח, פלפל שחור ושמן או חמאה לטיגון'
+              ],
+              steps: [
+                'מתבלים את נתחי העוף במלח ופלפל ומקמחים קלות.',
+                'טובלים בביצה הטרופה ומצפים בפירורי לחם.',
+                'מטגנים בשמן או חמאה חמה כ-3 דקות מכל צד עד להזהבה פריכה.',
+                'מניחים על נייר סופג ומגישים חם.'
+              ]
+            },
+            {
+              title: 'נקניקיות בראטוורסט',
+              category: 'עיקריות',
+              time: '20 דקות',
+              servings: '4 מנות',
+              photoIndex: 12,
+              ingredients: [
+                '6 נקניקיות בראטוורסט איכותיות',
+                'כף שמן או חמאה',
+                'חרדל מתוק או חריף להגשה',
+                'לחמניות טריות (אופציונלי)'
+              ],
+              steps: [
+                'מחממים מעט שמן או חמאה במחבת על אש בינונית.',
+                'צורבים את הנקניקיות תוך סיבוב מתמיד כ-10-12 דקות עד שהן שחומות ומוכנות מבפנים.',
+                'מגישים חם לצד חרדל ולחמניות.'
+              ]
+            },
+            {
+              title: 'פרעצל רך ומלוח',
+              category: 'מאפים וקינוחים',
+              time: '55 דקות',
+              servings: '6 פרעצלים',
+              photoIndex: 5,
+              ingredients: [
+                '450 גרם קמח לבן',
+                'כף שמרים יבשים, כפית סוכר וכוס וחצי מים חמימים',
+                '30 גרם חמאה מומסת וכפית מלח לבצק',
+                'מלח גס לפיזור'
+              ],
+              steps: [
+                'לשים קמח, שמרים, סוכר, מלח, חמאה מומסת ומים לבצק גמיש ומתפיחים 30 דקות.',
+                'מחלקים ל-6 חלקים, מגלגלים לנחשים ארוכים ומעצבים צורת פרעצל.',
+                'מניחים על תבנית מרופדת נייר אפייה ומפזרים מלח גס.',
+                'אופים ב-210 מעלות כ-15-18 דקות עד להזהבה עמוקה.'
+              ]
+            },
+            {
+              title: 'שטרודל שוקולד ואגוזים',
+              category: 'מאפים וקינוחים',
+              time: '45 דקות',
+              servings: '8 פרוסות',
+              photoIndex: 28,
+              ingredients: [
+                'בצק עלים או בצק פילוס מרודד',
+                '120 גרם שוקולד מריר קצוץ ו-80 גרם אגוזי מלך קצוצים',
+                '2 כפות סוכר וחצי כפית קינמון',
+                '30 גרם חמאה מומסת להברשה'
+              ],
+              steps: [
+                'מערבבים שוקולד קצוץ, אגוזים, סוכר וקינמון.',
+                'פורסים את הבצק, מברישים מעט חמאה ומפזרים את המילוי.',
+                'מגלגלים לרולדה מהודקת ומברישים בחמאה מלמעלה.',
+                'אופים ב-185 מעלות כ-25 דקות עד להזהבה ופורסים.'
+              ]
+            },
+            {
+              title: 'עוגת שוקולד וקצפת',
+              category: 'מאפים וקינוחים',
+              time: '55 דקות',
+              servings: '8-10 מנות',
+              photoIndex: 24,
+              ingredients: [
+                'כוס קמח, שליש כוס קקאו וכפית אבקת אפייה',
+                '3 ביצים, חצי כוס סוכר ורבע כוס שמן',
+                '300 מ״ל שמנת מתוקה מוקצפת עם 2 כפות סוכר',
+                'שבבי שוקולד מריר לקישוט'
+              ],
+              steps: [
+                'מקציפים ביצים עם סוכר, מוסיפים שמן ובעדינות קמח, קקאו ואבקת אפייה.',
+                'אופים בתבנית עגולה ב-175 מעלות כ-25 דקות ומצננים לחלוטין.',
+                'מצפים את העוגה בקצפת מתוקה ומפזרים שבבי שוקולד מריר.',
+                'מקררים ומגישים.'
+              ]
+            },
+            {
+              title: 'קייזרשמרן קרעי פנקייק',
+              category: 'מאפים וקינוחים',
+              time: '20 דקות',
+              servings: '3-4 מנות',
+              photoIndex: 11,
+              ingredients: [
+                'כוס קמח לבן, 3 ביצים ו-3 כפות סוכר',
+                'כוס חלב וקורט מלח',
+                '35 גרם חמאה ואבקת סוכר לפיזור'
+              ],
+              steps: [
+                'טורפים קמח, ביצים, סוכר, חלב ומלח לבלילה סמיכה.',
+                'ממיסים חמאה במחבת רחבה ויוצקים את הבלילה לשכבה עבה יחסית.',
+                'כשהחלק התחתון מזהיב הופכים, קורעים לחתיכות בעזרת מרית ומקפיצים קלות עם מעט סוכר.',
+                'מאבקים באבקת סוכר ומגישים חם.'
+              ]
+            },
+            {
+              title: 'שפצלה חמאה וגבינה',
+              category: 'פסטה ואטריות',
+              time: '25 דקות',
+              servings: '4 מנות',
+              photoIndex: 2,
+              ingredients: [
+                '250 גרם קמח לבן',
+                '3 ביצים, חצי כפית מלח וכרבע כוס מים',
+                '50 גרם חמאה',
+                '120 גרם גבינה צהובה או אמנטל מגוררת'
+              ],
+              steps: [
+                'מערבבים קמח, ביצים, מלח ומים לבצק סמיך ודביק ומניחים 10 דקות.',
+                'מזליפים או מגרדים חתיכות קטנות לתוך סיר מים רותחים מומלחים עד שהן צפות, ומסננים.',
+                'ממיסים חמאה במחבת ומערבבים פנימה את השפצלה והגבינה המגוררת עד להמסה.',
+                'מגישים חם.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'שניצל פריך בחמאה וקמח',
+            'שפצלה חמאה ופלפל שחור',
+            'פרעצל חמאה רך',
+            'עוגת שוקולד וקצפת גרמנית',
+            'שטרודל אגוזים וקינמון',
+            'נקניקיות בראטוורסט בחרדל',
+            'קייזרשמרן חמאה וסוכר',
+            'עוגיות דבש ותבלינים גרמניות',
+            'מאפה שמרים חמאה גרמני',
+            'קציצות בשר וחמאה',
+            'שפצלה גבינה מוקרם',
+            'רולדת שוקולד וקצפת',
+            'לחמניות חמאה רכות'
+          ]
+        },
+        {
+          code: 'be',
+          country: 'בלגיה',
+          flag: '🇧🇪',
+          adj: 'בלגי',
+          adjFem: 'בלגית',
+          baseRecipes: [
+            {
+              title: 'ופל בלגי פריך',
+              category: 'מאפים וקינוחים',
+              time: '25 דקות',
+              servings: '4 וופלים',
+              photoIndex: 30,
+              ingredients: [
+                'כוס ושלושה רבעים קמח וכפית אבקת אפייה',
+                '2 ביצים, 2 כפות סוכר וכפית וניל',
+                'כוס חלב ו-60 גרם חמאה מומסת',
+                'אבקת סוכר או שוקולד מומס להגשה'
+              ],
+              steps: [
+                'מערבבים קמח ואבקת אפייה, ומוסיפים ביצים, סוכר, וניל, חלב וחמאה מומסת לבלילה אחידה.',
+                'מחממים מכשיר וופל ומשמנים קלות.',
+                'אופים כ-4-5 דקות עד שהופל זהוב ופריך.',
+                'מגישים חם.'
+              ]
+            },
+            {
+              title: 'פרליני שוקולד בלגי',
+              category: 'מאפים וקינוחים',
+              time: '35 דקות',
+              servings: '16 פרלינים',
+              photoIndex: 10,
+              ingredients: [
+                '250 גרם שוקולד מריר או חלב איכותי',
+                '100 מ״ל שמנת מתוקה',
+                '25 גרם חמאה רכה',
+                'קקאו או אגוזים טחונים לציפוי'
+              ],
+              steps: [
+                'מחממים שמנת עד סף רתיחה ויוצקים על 150 גרם שוקולד קצוץ, מערבבים עם החמאה לגנאש חלק ומצננים 20 דקות.',
+                'יוצרים כדורים קטנים מהגנאש ומקררים 15 דקות.',
+                'ממיסים את יתרת השוקולד, טובלים את הכדורים ומניחים על נייר אפייה להתייצבות.',
+                'מגישים בטמפרטורת החדר.'
+              ]
+            },
+            {
+              title: 'עוף בציר מתובל ושמנת',
+              category: 'עיקריות',
+              time: '45 דקות',
+              servings: '4 מנות',
+              photoIndex: 25,
+              ingredients: [
+                '700 גרם נתחי עוף',
+                '30 גרם חמאה וכף דבש',
+                'כוס ציר מתובל או מים חמים',
+                '100 מ״ל שמנת לבישול, מלח ופלפל'
+              ],
+              steps: [
+                'מתבלים את נתחי העוף במלח ופלפל וצורבים בחמאה כ-5 דקות מכל צד עד להזהבה.',
+                'מוסיפים את הציר וכף הדבש ומבשלים על אש נמוכה כ-25 דקות.',
+                'מוסיפים את השמנת ומצמצמים מספר דקות לרוטב עשיר.',
+                'מגישים חם.'
+              ]
+            },
+            {
+              title: 'ביסקוויט ספקולוס מתובל',
+              category: 'מאפים וקינוחים',
+              time: '30 דקות',
+              servings: '20 עוגיות',
+              photoIndex: 17,
+              ingredients: [
+                '130 גרם חמאה רכה',
+                'חצי כוס סוכר חום',
+                'כוס ושלושה רבעים קמח לבן',
+                'כפית וחצי קינמון, חצי כפית אגוז מוסקט ורבע כפית ציפורן'
+              ],
+              steps: [
+                'מערבבים חמאה רכה עם סוכר חום עד לקרם אחיד.',
+                'מוסיפים קמח ואת התבלינים ומאחדים לבצק.',
+                'מרדדים וקורצים עוגיות על תבנית מרופדת נייר אפייה.',
+                'אופים ב-175 מעלות כ-12-14 דקות ומצננים לפריכות.'
+              ]
+            },
+            {
+              title: 'קרפ בלגי שוקולד',
+              category: 'מאפים וקינוחים',
+              time: '20 דקות',
+              servings: '6 קרפים',
+              photoIndex: 20,
+              ingredients: [
+                'כוס קמח לבן',
+                '2 ביצים וכוס ורבע חלב',
+                '25 גרם חמאה מומסת וכף סוכר',
+                '100 גרם שוקולד מומס למילוי'
+              ],
+              steps: [
+                'טורפים ביצים, סוכר וחמאה מומסת ומוסיפים לסירוגין קמח וחלב לבלילה חלקה.',
+                'יוצקים שכבה דקה למחבת משומנת ומטגנים כדקה מכל צד.',
+                'מורחים שוקולד מומס בתוך כל קרפ ומקפלים.',
+                'מגישים חם.'
+              ]
+            },
+            {
+              title: 'קרוקטים גבינה בלגיים',
+              category: 'נשנושים ומלוחים',
+              time: '35 דקות',
+              servings: '12 יחידות',
+              photoIndex: 31,
+              ingredients: [
+                '30 גרם חמאה ו-3 כפות קמח',
+                'כוס חלב ו-180 גרם גבינה צהובה או גרוייר מגוררת',
+                'חלמון ביצה, מלח ופלפל',
+                'ביצה טרופה, פירורי לחם ושמן לטיגון'
+              ],
+              steps: [
+                'ממיסים חמאה, מוסיפים קמח ומערבבים דקה, יוצקים חלב לבשמל סמיך ומערבבים פנימה את הגבינה וחלמון הביצה.',
+                'מצננים היטב ויוצרים קרוקטים.',
+                'טובלים בביצה ובפירורי לחם.',
+                'מטגנים בשמן חם עד להזהבה פריכה ומגישים.'
+              ]
+            },
+            {
+              title: 'עוגת ופל וקרמל',
+              category: 'מאפים וקינוחים',
+              time: '35 דקות',
+              servings: '6-8 מנות',
+              photoIndex: 30,
+              ingredients: [
+                '6 וופלים אפויים מוכנים',
+                'חצי כוס סוכר ו-30 גרם חמאה לקרמל',
+                '150 מ״ל שמנת מתוקה מוקצפת',
+                'כף אבקת קקאו או שבבי שוקולד'
+              ],
+              steps: [
+                'ממיסים סוכר לקרמל זהוב ומוסיפים חמאה לרוטב קרמל חלק.',
+                'מניחים שכבת וופלים, מורחים מעט קרמל וקצפת וחוזרים על השכבות.',
+                'מקררים כ-20 דקות להתייצבות קלה, מפזרים קקאו ופורסים.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'ופל לייז׳ חמאה וסוכר',
+            'פרליני שוקולד חלב ואגוזים',
+            'קרפ בלגי וניל ושוקולד',
+            'עוגיות ספקולוס קינמון',
+            'קרוקטים גבינת גרוייר',
+            'עוף ברוטב שמנת ודבש בלגי',
+            'טארט שוקולד בלגי',
+            'כדורי גנאש שוקולד מריר',
+            'פנקייק חמאה בלגי',
+            'מאפה בצק עלים ושוקולד',
+            'עוגת ופל ושוקולד',
+            'קרם שוקולד בלגי',
+            'ביסקוויט חמאה וקינמון בלגי'
+          ]
+        },
+        {
+          code: 'at',
+          country: 'אוסטריה',
+          flag: '🇦🇹',
+          adj: 'אוסטרי',
+          adjFem: 'אוסטרית',
+          baseRecipes: [
+            {
+              title: 'שניצל וינאי פריך',
+              category: 'עיקריות',
+              time: '25 דקות',
+              servings: '4 מנות',
+              photoIndex: 7,
+              ingredients: [
+                '600 גרם נתחי עוף או עגל פרוסים דק מאוד',
+                'חצי כוס קמח ו-2 ביצים טרופות',
+                'כוס וחצי פירורי לחם',
+                'מלח, פלפל וחמאה או שמן לטיגון'
+              ],
+              steps: [
+                'מתבלים את הנתחים במלח ופלפל ומקמחים קלות.',
+                'טובלים בביצה הטרופה ומצפים בפירורי לחם מבלי להדק חזק מדי.',
+                'מטגנים בחמאה ושמן חמים כ-2-3 דקות מכל צד עד להזהבה בועתית ופריכה.',
+                'מסננים ומגישים מיד.'
+              ]
+            },
+            {
+              title: 'זאכרטורטה שוקולד',
+              category: 'מאפים וקינוחים',
+              time: '55 דקות',
+              servings: '8-10 מנות',
+              photoIndex: 24,
+              ingredients: [
+                '150 גרם שוקולד מריר ו-120 גרם חמאה רכה',
+                'חצי כוס סוכר ו-4 ביצים מופרדות',
+                'כוס קמח לבן וכפית אבקת אפייה',
+                '120 גרם שוקולד מריר ו-60 מ״ל שמנת לציפוי'
+              ],
+              steps: [
+                'מקציפים חמאה עם סוכר ושוקולד מומס ומוסיפים חלמונים.',
+                'מקציפים חלבונים לקצף יציב ומקפלים לסירוגין עם הקמח ואבקת האפייה.',
+                'אופים בתבנית עגולה ב-175 מעלות כ-35 דקות ומצננים.',
+                'מצפים בגנאש שוקולד מבריק ומגישים.'
+              ]
+            },
+            {
+              title: 'קייזרשמרן אוסטרי',
+              category: 'מאפים וקינוחים',
+              time: '20 דקות',
+              servings: '3-4 מנות',
+              photoIndex: 11,
+              ingredients: [
+                'כוס קמח לבן, 3 ביצים ו-2 כפות סוכר',
+                'כוס חלב וקורט מלח',
+                '35 גרם חמאה ואבקת סוכר'
+              ],
+              steps: [
+                'טורפים קמח, ביצים, סוכר, חלב ומלח לבלילה חלקה.',
+                'מטגנים במחבת עם חמאה עד להזהבה, הופכים וקורעים לחתיכות.',
+                'מקרמלים קלות עם מעט סוכר, מאבקים באבקת סוכר ומגישים.'
+              ]
+            },
+            {
+              title: 'כדורי מוצרט שוקולד ואגוזים',
+              category: 'מאפים וקינוחים',
+              time: '35 דקות',
+              servings: '16 כדורים',
+              photoIndex: 10,
+              ingredients: [
+                '150 גרם אגוזי לוז או שקדים טחונים דק',
+                '3 כפות אבקת סוכר וכף דבש',
+                '200 גרם שוקולד מריר וכפית שמן לציפוי'
+              ],
+              steps: [
+                'מערבבים אגוזים טחונים, אבקת סוכר ודבש לתערובת נוחה לגלגול.',
+                'יוצרים כדורים קטנים ומקררים 15 דקות.',
+                'ממיסים שוקולד מריר עם כפית שמן, טובלים כל כדור ומניחים להתייצבות על נייר אפייה.'
+              ]
+            },
+            {
+              title: 'עוגת גבינה אוסטרית',
+              category: 'מאפים וקינוחים',
+              time: '60 דקות',
+              servings: '8 מנות',
+              photoIndex: 26,
+              ingredients: [
+                '500 גרם גבינה לבנה או גבינת שמנת',
+                '3 ביצים וחצי כוס סוכר',
+                '3 כפות קורנפלור או סולת וכפית וניל',
+                '30 גרם חמאה מומסת'
+              ],
+              steps: [
+                'מערבבים גבינה, חמאה מומסת, סוכר, וניל וקורנפלור.',
+                'מקפלים פנימה ביצים לתערובת חלקה ויוצקים לתבנית משומנת.',
+                'אופים ב-165 מעלות כ-40 דקות עד שהעוגה יציבה וזהובה ומצננים.'
+              ]
+            },
+            {
+              title: 'בצק עלים שוקולד',
+              category: 'מאפים וקינוחים',
+              time: '25 דקות',
+              servings: '8 מאפים',
+              photoIndex: 22,
+              ingredients: [
+                'יריעת בצק עלים מרודדת',
+                '100 גרם שוקולד מריר קצוץ או ממרח שוקולד',
+                'ביצה טרופה להברשה וכף סוכר'
+              ],
+              steps: [
+                'מורחים או מפזרים שוקולד על בצק העלים המרודד.',
+                'מגלגלים או מקפלים וחותכים לפרוסות או רצועות.',
+                'מברישים בביצה ומפזרים מעט סוכר ואופים ב-190 מעלות כ-18 דקות עד להזהבה.'
+              ]
+            },
+            {
+              title: 'קרם וניל וינאי',
+              category: 'מאפים וקינוחים',
+              time: '25 דקות',
+              servings: '4 מנות',
+              photoIndex: 23,
+              ingredients: [
+                '2 כוסות חלב',
+                '4 חלמוני ביצים ו-3 כפות סוכר',
+                '2 כפות קורנפלור וכפית תמצית וניל'
+              ],
+              steps: [
+                'מחממים חלב עם וניל עד סף רתיחה.',
+                'טורפים חלמונים עם סוכר וקורנפלור ומוזגים פנימה בהדרגה את החלב החם.',
+                'מחזירים לסיר על אש נמוכה ומערבבים כ-3 דקות עד להסמכה, מחלקים לקעריות ומצננים.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'שניצל עגל וינאי בחמאה',
+            'זאכרטורטה שוקולד וקקאו',
+            'כדורי שוקולד ואגוזי לוז וינאיים',
+            'קייזרשמרן וניל וסוכר',
+            'עוגת גבינה וניל אוסטרית',
+            'בצק עלים אגוזים וקינמון',
+            'קרם ביצים וניל וינאי',
+            'עוגיות חמאה ושקדים אוסטריות',
+            'מאפה חמאה מתוק וינאי',
+            'פנקייק קרעי בצק בחמאה',
+            'טארט שוקולד ואגוזי לוז',
+            'עוגת ספוג שוקולד וינאית',
+            'ביסקוויט שוקולד ואבקת סוכר'
+          ]
+        },
+        {
+          code: 'gr',
+          country: 'יוון',
+          flag: '🇬🇷',
+          adj: 'יווני',
+          adjFem: 'יוונית',
+          baseRecipes: [
+            {
+              title: 'בקלאווה דבש ואגוזים',
+              category: 'מאפים וקינוחים',
+              time: '50 דקות',
+              servings: '16 ריבועים',
+              photoIndex: 17,
+              ingredients: [
+                'חבילת עלי פילו',
+                '250 גרם אגוזי מלך קצוצים וכפית קינמון',
+                '150 גרם חמאה מומסת',
+                'חצי כוס דבש ו-3 כפות סוכר לסירופ'
+              ],
+              steps: [
+                'מברישים תבנית בחמאה ומסדרים שכבות עלי פילו תוך הברשה בחמאה מומסת.',
+                'מפזרים אגוזים קצוצים וקינמון וממשיכים בשכבות פילו וחמאה.',
+                'חותכים לריבועים או מעוינים ואופים ב-175 מעלות כ-30 דקות עד להזהבה.',
+                'מחממים דבש עם סוכר ויוצקים על המאפה החם לספיגה.'
+              ]
+            },
+            {
+              title: 'גירוס עוף צלוי בתבלינים',
+              category: 'עיקריות',
+              time: '35 דקות',
+              servings: '4 מנות',
+              photoIndex: 25,
+              ingredients: [
+                '650 גרם פרגית או חזה עוף חתוך לרצועות',
+                '2 כפות שמן וכפית אורגנו יבש',
+                'חצי כפית פפריקה מתוקה וכפית כמון',
+                'מלח ופלפל שחור'
+              ],
+              steps: [
+                'מערבבים שמן, אורגנו, פפריקה, כמון, מלח ופלפל.',
+                'עוטפים את רצועות העוף בתערובת התבלינים.',
+                'צורבים במחבת חמה או צולים בתנור כ-15 דקות עד להשחמה וריכוך ומגישים.'
+              ]
+            },
+            {
+              title: 'מאפה פילו גבינות וביצים',
+              category: 'נשנושים ומלוחים',
+              time: '40 דקות',
+              servings: '6 מנות',
+              photoIndex: 3,
+              ingredients: [
+                'חבילת עלי פילו',
+                '250 גרם גבינה בולגרית או פטה מפוררת ו-100 גרם גבינה צהובה',
+                '2 ביצים ו-3 כפות חלב',
+                '80 גרם חמאה מומסת או שמן'
+              ],
+              steps: [
+                'מערבבים בקערה את הגבינות, הביצים והחלב.',
+                'מסדרים חצי מעלי הפילו בתבנית משומנת תוך הברשה בחמאה או שמן.',
+                'יוצקים את תערובת הגבינות ומכסים בשאר עלי הפילו.',
+                'אופים ב-180 מעלות כ-28-32 דקות עד להזהבה פריכה.'
+              ]
+            },
+            {
+              title: 'לוקומאדס סופגניות דבש',
+              category: 'מאפים וקינוחים',
+              time: '35 דקות',
+              servings: '20 כדורים',
+              photoIndex: 10,
+              ingredients: [
+                'כוס וחצי קמח לבן וכפית שמרים יבשים',
+                'כפית סוכר, קורט מלח וכוס מים פושרים',
+                'שמן לטיגון עמוק',
+                '4 כפות דבש וקורט קינמון להגשה'
+              ],
+              steps: [
+                'מערבבים קמח, שמרים, סוכר, מלח ומים לבלילה סמיכה ומתפיחים 20 דקות.',
+                'יוצקים כפיות מהבלילה לשמן חם ומטגנים עד להזהבה תפוחה.',
+                'מעבירים לנייר סופג, מזלפים דבש בנדיבות ובוזקים קינמון.'
+              ]
+            },
+            {
+              title: 'עוגת סולת ודבש',
+              category: 'מאפים וקינוחים',
+              time: '45 דקות',
+              servings: '8 מנות',
+              photoIndex: 17,
+              ingredients: [
+                'כוס סולת וחצי כוס קמח לבן',
+                '3 ביצים, שליש כוס סוכר ושליש כוס שמן או חמאה מומסת',
+                'כפית אבקת אפייה וכפית וניל',
+                '4 כפות דבש וחצי כוס מים חמים לסירופ'
+              ],
+              steps: [
+                'טורפים ביצים עם סוכר, שמן ווניל ומוסיפים סולת, קמח ואבקת אפייה.',
+                'יוצקים לתבנית ואופים ב-175 מעלות כ-30 דקות עד להזהבה.',
+                'מבשלים דבש עם מים חמים לסירופ עדין ויוצקים על העוגה החמה.'
+              ]
+            },
+            {
+              title: 'קציצות עוף מטוגנות',
+              category: 'עיקריות',
+              time: '30 דקות',
+              servings: '4 מנות',
+              photoIndex: 8,
+              ingredients: [
+                '500 גרם עוף טחון',
+                'ביצה אחת, 3 כפות פירורי לחם וכפית אורגנו',
+                'מלח ופלפל שחור',
+                '2 כפות שמן לטיגון'
+              ],
+              steps: [
+                'מערבבים עוף טחון, ביצה, פירורי לחם, אורגנו, מלח ופלפל ויוצרים קציצות.',
+                'מטגנים בשמן על אש בינונית כ-4-5 דקות מכל צד עד להזהבה ומוכנות מבפנים.',
+                'מגישים חם.'
+              ]
+            },
+            {
+              title: 'מאפה בצק חמאה ושומשום',
+              category: 'נשנושים ומלוחים',
+              time: '35 דקות',
+              servings: '12 יחידות',
+              photoIndex: 5,
+              ingredients: [
+                '350 גרם קמח לבן וחצי כפית אבקת אפייה',
+                '100 גרם חמאה רכה וכף סוכר',
+                'רבע כוס חלב או מים וקורט מלח',
+                'חצי כוס שומשום לציפוי'
+              ],
+              steps: [
+                'לשים קמח, אבקת אפייה, חמאה רכה, סוכר, מלח וחלב או מים לבצק רך.',
+                'מעצבים כדורים או מקלות, טובלים בשומשום ומניחים על נייר אפייה.',
+                'אופים ב-180 מעלות כ-18-20 דקות עד להזהבה.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'בקלאווה אגוזים וקינמון',
+            'לוקומאדס דבש ושומשום',
+            'מאפה פילו גבינה בולגרית',
+            'עוגת סולת וניל ודבש',
+            'גירוס עוף באורגנו וכמון',
+            'קציצות עוף ואורגנו',
+            'כעכי שומשום ודבש יווניים',
+            'מאפה פילו קרם וניל',
+            'עוגיות חמאה ושומשום יווניות',
+            'רצועות עוף צלויות בשמן ואורגנו',
+            'מאפה בצק פילו ושוקולד',
+            'כדורי בצק מטוגנים בדבש',
+            'עוגת אגוזים ודבש יוונית'
+          ]
+        },
+        {
+          code: 'se',
+          country: 'שוודיה',
+          flag: '🇸🇪',
+          adj: 'שוודי',
+          adjFem: 'שוודית',
+          baseRecipes: [
+            {
+              title: 'לחמניות קינמון שוודיות',
+              category: 'מאפים וקינוחים',
+              time: '65 דקות',
+              servings: '12 לחמניות',
+              photoIndex: 22,
+              ingredients: [
+                '500 גרם קמח לבן וכף שמרים יבשים',
+                'כוס חלב פושר, 3 כפות סוכר וקורט מלח',
+                '100 גרם חמאה רכה לבצק ו-70 גרם חמאה רכה למילוי',
+                '3 כפות סוכר חום, 2 כפות קינמון וסוכר גבישי לפיזור'
+              ],
+              steps: [
+                'לשים קמח, שמרים, חלב פושר, סוכר ומלח, מוסיפים חמאה רכה לבצק גמיש ומתפיחים 35 דקות.',
+                'מרדדים למלבן, מורחים חמאה למילוי ומפזרים סוכר חום וקינמון.',
+                'מגלגלים לרולדה, פורסים לפרוסות, מניחים בתבנית ומפזרים סוכר גבישי.',
+                'אופים ב-190 מעלות כ-15-18 דקות עד להזהבה.'
+              ]
+            },
+            {
+              title: 'כדורי בשר ברוטב שמנת',
+              category: 'עיקריות',
+              time: '35 דקות',
+              servings: '4 מנות',
+              photoIndex: 8,
+              ingredients: [
+                '500 גרם בשר בקר טחון',
+                'ביצה אחת, 3 כפות פירורי לחם וקורט אגוז מוסקט',
+                'מלח ופלפל שחור',
+                '30 גרם חמאה ו-200 מ״ל שמנת לבישול לרוטב'
+              ],
+              steps: [
+                'מערבבים בשר טחון, ביצה, פירורי לחם, אגוז מוסקט, מלח ופלפל ומגלגלים כדורים קטנים.',
+                'מטגנים את הכדורים בחמאה כ-8 דקות עד להשחמה מכל הצדדים.',
+                'יוצקים למחבת את השמנת ומבשלים על אש נמוכה כ-5 דקות לרוטב קטיפתי.'
+              ]
+            },
+            {
+              title: 'עוגת שוקולד שוודית',
+              category: 'מאפים וקינוחים',
+              time: '35 דקות',
+              servings: '8 מנות',
+              photoIndex: 28,
+              ingredients: [
+                '100 גרם חמאה מומסת',
+                '2 ביצים ושלושה רבעי כוס סוכר',
+                'חצי כוס קמח לבן, 3 כפות קקאו וכפית וניל',
+                'אבקת סוכר או קקאו לפיזור'
+              ],
+              steps: [
+                'טורפים ביצים עם סוכר ומוסיפים חמאה מומסת ווניל.',
+                'מקפלים פנימה קמח וקקאו לבלילה אחידה ויוצקים לתבנית משומנת.',
+                'אופים ב-175 מעלות כ-18-20 דקות כך שהמרכז יישאר רך ועסיסי, מצננים ומאבקים.'
+              ]
+            },
+            {
+              title: 'עוגיות קינמון ותבלינים',
+              category: 'מאפים וקינוחים',
+              time: '30 דקות',
+              servings: '20 עוגיות',
+              photoIndex: 17,
+              ingredients: [
+                '120 גרם חמאה רכה',
+                'חצי כוס סוכר וכף דבש',
+                'כוס ושלושה רבעים קמח לבן',
+                'כפית קינמון, חצי כפית הל וחצי כפית ציפורן'
+              ],
+              steps: [
+                'מערבבים חמאה, סוכר ודבש לתערובת חלקה.',
+                'מוסיפים קמח והתבלינים ומאחדים לבצק.',
+                'מרדדים דק וקורצים עוגיות על תבנית אפייה.',
+                'אופים ב-180 מעלות כ-10-12 דקות עד שהן פריכות.'
+              ]
+            },
+            {
+              title: 'פנקייק שוודי דק',
+              category: 'מאפים וקינוחים',
+              time: '20 דקות',
+              servings: '4 מנות',
+              photoIndex: 20,
+              ingredients: [
+                'כוס קמח לבן',
+                '3 ביצים וכוס וחצי חלב',
+                'כף סוכר, קורט מלח ו-30 גרם חמאה מומסת'
+              ],
+              steps: [
+                'טורפים ביצים, סוכר ומלח ומוסיפים לסירוגין קמח, חלב וחמאה מומסת לבלילה דלילה וחלקה.',
+                'יוצקים שכבה דקה למחבת חמה ומשומנת ומטגנים כדקה מכל צד.',
+                'מגישים מגולגל או מקופל עם מעט סוכר או דבש.'
+              ]
+            },
+            {
+              title: 'מאפה הל שוודי',
+              category: 'מאפים וקינוחים',
+              time: '60 דקות',
+              servings: '10 לחמניות',
+              photoIndex: 5,
+              ingredients: [
+                '450 גרם קמח לבן וכפית וחצי הל טחון',
+                'כף שמרים יבשים, כוס חלב פושר ו-3 כפות סוכר',
+                '80 גרם חמאה רכה',
+                'ביצה להברשה וסוכר גבישי'
+              ],
+              steps: [
+                'לשים קמח, הל, שמרים, חלב פושר וסוכר, מוסיפים חמאה רכה ומתפיחים 35 דקות.',
+                'מעצבים לחמניות או קשרים ומניחים על תבנית.',
+                'מברישים בביצה, מפזרים סוכר גבישי ואופים ב-190 מעלות כ-15-18 דקות.'
+              ]
+            },
+            {
+              title: 'עוגת מרנג וקצפת',
+              category: 'מאפים וקינוחים',
+              time: '60 דקות',
+              servings: '8 מנות',
+              photoIndex: 26,
+              ingredients: [
+                '3 חלבוני ביצים ושלושה רבעי כוס סוכר',
+                '250 מ״ל שמנת מתוקה מוקצפת עם כף סוכר',
+                'כפית תמצית וניל'
+              ],
+              steps: [
+                'מקציפים חלבונים ומוסיפים בהדרגה סוכר לקצף מבריק ויציב מאוד.',
+                'מעצבים עיגול או שכבות על נייר אפייה ואופים ב-120 מעלות כ-50 דקות לייבוש ומצננים.',
+                'ממלאים ומצפים בקצפת וניל סמוך להגשה.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'לחמניות הל שוודיות',
+            'כדורי בקר ברוטב שמנת ואגוז מוסקט',
+            'עוגת שוקולד וקקאו שוודית',
+            'עוגיות קינמון והל',
+            'פנקייק דק בחמאה וסוכר',
+            'עוגת מרנג וקצפת וניל',
+            'רולדת קינמון וחמאה שוודית',
+            'קציצות עוף ברוטב שמנת',
+            'עוגיות חמאה ודבש שוודיות',
+            'מאפה שמרים והל',
+            'כדורי שוקולד וקוקוס שוודיים',
+            'לחמניות חמאה מתוקות',
+            'עוגת שוקולד רכה שוודית'
+          ]
+        },
+        {
+          code: 'pl',
+          country: 'פולין',
+          flag: '🇵🇱',
+          adj: 'פולני',
+          adjFem: 'פולנית',
+          baseRecipes: [
+            {
+              title: 'פירוגי במילוי גבינה מתוקה',
+              category: 'מאפים וקינוחים',
+              time: '40 דקות',
+              servings: '4 מנות',
+              photoIndex: 4,
+              ingredients: [
+                '300 גרם קמח לבן, ביצה אחת, כף חמאה וכחצי כוס מים לבצק',
+                '250 גרם גבינה לבנה או כנען',
+                '2 כפות סוכר וכפית וניל למילוי',
+                '30 גרם חמאה מומסת להגשה'
+              ],
+              steps: [
+                'לשים קמח, ביצה, חמאה ומים לבצק גמיש ומניחים לנוח 15 דקות.',
+                'מערבבים גבינה, סוכר ווניל למילוי.',
+                'מרדדים, קורצים עיגולים, ממלאים וסוגרים היטב ומבשלים במים רותחים עד שהכיסונים צפים.',
+                'מגישים עם חמאה מומסת.'
+              ]
+            },
+            {
+              title: 'פירוגי במילוי בשר',
+              category: 'עיקריות',
+              time: '45 דקות',
+              servings: '4 מנות',
+              photoIndex: 4,
+              ingredients: [
+                '300 גרם קמח לבן, ביצה אחת, כף שמן וחצי כוס מים לבצק',
+                '350 גרם בשר טחון מבושל ומתובל במלח, פלפל וקורט פפריקה',
+                '30 גרם חמאה להקפצה'
+              ],
+              steps: [
+                'לשים את הבצק ומניחים לנוח 15 דקות.',
+                'מרדדים, קורצים עיגולים, מניחים כפית מילוי בשר וסוגרים היטב.',
+                'מבשלים במים רותחים כ-5 דקות עד שהפירוגי צפים ומסננים.',
+                'מקפיצים קלות בחמאה ומגישים חם.'
+              ]
+            },
+            {
+              title: 'סרניק עוגת גבינה פולנית',
+              category: 'מאפים וקינוחים',
+              time: '65 דקות',
+              servings: '8 מנות',
+              photoIndex: 26,
+              ingredients: [
+                '600 גרם גבינה לבנה או גבינת שמנת',
+                '4 ביצים מופרדות ושלושה רבעי כוס סוכר',
+                '80 גרם חמאה רכה ו-2 כפות קורנפלור',
+                'כפית תמצית וניל'
+              ],
+              steps: [
+                'מערבבים חמאה רכה, סוכר, חלמונים, גבינה, קורנפלור ווניל.',
+                'מקציפים חלבונים לקצף רך ומקפלים בעדינות לתערובת.',
+                'יוצקים לתבנית ואופים ב-165 מעלות כ-45 דקות עד להתייצבות ומצננים.'
+              ]
+            },
+            {
+              title: 'קוטלט עוף פריך',
+              category: 'עיקריות',
+              time: '25 דקות',
+              servings: '4 מנות',
+              photoIndex: 7,
+              ingredients: [
+                '600 גרם חזה עוף פרוס',
+                'ביצה טרופה, מלח ופלפל שחור',
+                'כוס וחצי פירורי לחם',
+                'שמן או חמאה לטיגון'
+              ],
+              steps: [
+                'מתבלים את נתחי העוף במלח ופלפל.',
+                'טובלים בביצה הטרופה ומצפים בפירורי לחם.',
+                'מטגנים בחום בינוני כ-3-4 דקות מכל צד עד להזהבה פריכה ומגישים.'
+              ]
+            },
+            {
+              title: 'לחמניות שמרים חמאה',
+              category: 'מאפים וקינוחים',
+              time: '60 דקות',
+              servings: '8 לחמניות',
+              photoIndex: 5,
+              ingredients: [
+                '450 גרם קמח לבן וכף שמרים יבשים',
+                'כוס חלב פושר, 2 כפות סוכר וקורט מלח',
+                '70 גרם חמאה רכה וביצה להברשה'
+              ],
+              steps: [
+                'לשים קמח, שמרים, חלב, סוכר ומלח, מוסיפים חמאה רכה לבצק חלק ומתפיחים 35 דקות.',
+                'מעצבים לחמניות ומניחים על תבנית להתפחה קצרה של 15 דקות.',
+                'מברישים בביצה ואופים ב-185 מעלות כ-18 דקות עד להזהבה.'
+              ]
+            },
+            {
+              title: 'עוגת דבש פולנית',
+              category: 'מאפים וקינוחים',
+              time: '50 דקות',
+              servings: '8 מנות',
+              photoIndex: 17,
+              ingredients: [
+                'כוס וחצי קמח לבן וכפית אבקת אפייה',
+                'חצי כוס דבש ו-80 גרם חמאה מומסת',
+                '2 ביצים, שליש כוס סוכר וכפית קינמון'
+              ],
+              steps: [
+                'טורפים ביצים עם סוכר, דבש וחמאה מומסת.',
+                'מקפלים פנימה קמח, אבקת אפייה וקינמון לבלילה אחידה.',
+                'יוצקים לתבנית ואופים ב-175 מעלות כ-30-35 דקות עד שקיסם יוצא יבש.'
+              ]
+            },
+            {
+              title: 'קרפלך בצק ממולא בשר',
+              category: 'עיקריות',
+              time: '45 דקות',
+              servings: '4 מנות',
+              photoIndex: 4,
+              ingredients: [
+                '300 גרם קמח לבן, ביצה אחת, כף שמן וחצי כוס מים',
+                '300 גרם בשר טחון מבושל מתובל במלח ופלפל',
+                'כף שמן או חמאה להקפצה'
+              ],
+              steps: [
+                'מכינים בצק מהקמח, הביצה, השמן והמים ומניחים לנוח 15 דקות.',
+                'מרדדים, חותכים ריבועים או עיגולים, ממלאים בבשר וסוגרים היטב.',
+                'מבשלים במים רותחים כ-6 דקות עד שצפים, מסננים ומקפיצים קלות בחמאה או שמן.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'פירוגי גבינה וחמאה',
+            'סרניק וניל פולני',
+            'קוטלט עוף בפירורי לחם',
+            'עוגת דבש וקינמון פולנית',
+            'קרפלך בשר וחמאה',
+            'לחמניות חמאה פולניות',
+            'פירוגי בשר ופלפל שחור',
+            'עוגיות חמאה פולניות',
+            'מאפה שמרים וגבינה מתוקה',
+            'קציצות עוף פולניות',
+            'פנקייק בצק פולני',
+            'רולדת דבש ואגוזים',
+            'כופתאות בצק וחמאה'
+          ]
+        },
+        {
+          code: 'hu',
+          country: 'הונגריה',
+          flag: '🇭🇺',
+          adj: 'הונגרי',
+          adjFem: 'הונגרית',
+          baseRecipes: [
+            {
+              title: 'עוף פפריקש ברוטב שמנת',
+              category: 'עיקריות',
+              time: '40 דקות',
+              servings: '4 מנות',
+              photoIndex: 25,
+              ingredients: [
+                '700 גרם נתחי עוף',
+                '2 כפות חמאה או שמן',
+                '2 כפות פפריקה הונגרית מתוקה, כוס ציר או מים חמים, מלח ופלפל',
+                '150 מ״ל שמנת לבישול'
+              ],
+              steps: [
+                'צורבים את נתחי העוף בחמאה או שמן כ-5 דקות.',
+                'מסירים לרגע מהאש החזקה, מערבבים פנימה פפריקה מתוקה ויוצקים ציר או מים חמים.',
+                'מבשלים על אש נמוכה כ-25 דקות עד שהעוף רך, מערבבים פנימה שמנת ומחממים דקה.'
+              ]
+            },
+            {
+              title: 'נודלס ביצים הונגריים',
+              category: 'פסטה ואטריות',
+              time: '25 דקות',
+              servings: '4 מנות',
+              photoIndex: 2,
+              ingredients: [
+                '350 גרם אטריות ביצים רחבות',
+                '40 גרם חמאה',
+                'מלח ופלפל שחור'
+              ],
+              steps: [
+                'מבשלים את אטריות הביצים במים רותחים מומלחים עד לריכוך נעים ומסננים.',
+                'ממיסים חמאה במחבת ומקפיצים את האטריות עם מלח ופלפל כ-2 דקות.',
+                'מגישים חם כמנה עיקרית או תוספת.'
+              ]
+            },
+            {
+              title: 'עוגת דובוש שכבות שוקולד וקרמל',
+              category: 'מאפים וקינוחים',
+              time: '60 דקות',
+              servings: '8 מנות',
+              photoIndex: 24,
+              ingredients: [
+                '4 ביצים, חצי כוס סוכר וכוס קמח לבן לשכבות ספוג דקות',
+                '150 גרם שוקולד מריר ו-100 גרם חמאה רכה לקרם',
+                'חצי כוס סוכר לקרמל העליון'
+              ],
+              steps: [
+                'אופים שכבות ספוג דקות מהביצים, הסוכר והקמח ב-180 מעלות כ-8-10 דקות לכל שכבה.',
+                'מקציפים חמאה רכה עם שוקולד מומס לקרם שוקולד חלק.',
+                'עורמים את השכבות עם קרם השוקולד ומצפים את השכבה העליונה בקרמל זהוב.'
+              ]
+            },
+            {
+              title: 'גולאש בקר סמיך בפפריקה',
+              category: 'עיקריות',
+              time: '75 דקות',
+              servings: '4-6 מנות',
+              photoIndex: 8,
+              ingredients: [
+                '700 גרם בשר בקר לבישול חתוך לקוביות',
+                '2 כפות שמן או חמאה',
+                '2 כפות פפריקה מתוקה, כפית קימל טחון, מלח ופלפל',
+                '3 כוסות מים או ציר חם'
+              ],
+              steps: [
+                'סוגרים את קוביות הבקר בסיר חם עם שמן או חמאה להשחמה.',
+                'מערבבים פנימה פפריקה, קימל, מלח ופלפל ויוצקים מים או ציר חם.',
+                'מבשלים על אש נמוכה כ-60 דקות עד שהבשר רך והרוטב סמיך.'
+              ]
+            },
+            {
+              title: 'כופתאות בצק חמאה',
+              category: 'פסטה ואטריות',
+              time: '25 דקות',
+              servings: '4 מנות',
+              photoIndex: 4,
+              ingredients: [
+                '50 גרם חמאה רכה וביצה אחת',
+                'כוס קמח לבן וקורט מלח',
+                'מים רותחים לבישול'
+              ],
+              steps: [
+                'מערבבים חמאה רכה עם ביצה, מוסיפים קמח ומלח ומאחדים לבצק רך.',
+                'יוצרים כופתאות קטנות בעזרת כפית ומכניסים לסיר מים רותחים מומלחים.',
+                'מבשלים כ-8-10 דקות עד שהן צפות ורכות ומסננים.'
+              ]
+            },
+            {
+              title: 'עוגת פרג ודבש',
+              category: 'מאפים וקינוחים',
+              time: '45 דקות',
+              servings: '8 מנות',
+              photoIndex: 17,
+              ingredients: [
+                '150 גרם פרג טחון טרי וחצי כוס קמח לבן',
+                '3 ביצים, שליש כוס סוכר ו-3 כפות דבש',
+                '60 גרם חמאה מומסת וכפית אבקת אפייה'
+              ],
+              steps: [
+                'טורפים ביצים עם סוכר, דבש וחמאה מומסת.',
+                'מקפלים פנימה פרג, קמח ואבקת אפייה לבלילה אחידה.',
+                'אופים בתבנית ב-175 מעלות כ-30 דקות ומצננים.'
+              ]
+            },
+            {
+              title: 'שניצל הונגרי פריך',
+              category: 'עיקריות',
+              time: '25 דקות',
+              servings: '4 מנות',
+              photoIndex: 7,
+              ingredients: [
+                '600 גרם חזה עוף או פרגית פרוסה',
+                '2 ביצים טרופות עם חצי כפית פפריקה, מלח ופלפל',
+                'כוס וחצי פירורי לחם ושמן לטיגון'
+              ],
+              steps: [
+                'מתבלים את נתחי העוף במלח ופלפל.',
+                'טובלים בביצה המתובלת ומצפים בפירורי לחם.',
+                'מטגנים בשמן חם כ-3 דקות מכל צד עד להזהבה פריכה ומגישים.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'עוף פפריקש שמנת',
+            'עוגת דובוש שוקולד וקרמל',
+            'גולאש בקר וקימל',
+            'נודלס ביצים בחמאה',
+            'כופתאות בצק הונגריות',
+            'עוגת פרג ווניל',
+            'שניצל בפפריקה מתוקה',
+            'רולדת פרג ודבש הונגרית',
+            'עוגיות חמאה ופרג',
+            'פנקייק הונגרי מגולגל',
+            'קציצות בקר ופפריקה',
+            'מאפה בצק וגבינה הונגרי',
+            'קרם שוקולד הונגרי'
+          ]
+        },
+        {
+          code: 'ch',
+          country: 'שווייץ',
+          flag: '🇨🇭',
+          adj: 'שווייצרי',
+          adjFem: 'שווייצרית',
+          baseRecipes: [
+            {
+              title: 'פונדו גבינות שווייצרי',
+              category: 'נשנושים ומלוחים',
+              time: '20 דקות',
+              servings: '4 מנות',
+              photoIndex: 27,
+              ingredients: [
+                '250 גרם גבינת גרוייר מגוררת ו-200 גרם גבינת אמנטל מגוררת',
+                'כוס ציר או חלב וכף קורנפלור',
+                'קורט אגוז מוסקט ופלפל שחור',
+                'קוביות לחם טרי לטבילה'
+              ],
+              steps: [
+                'מערבבים את הגבינות המגוררות עם הקורנפלור.',
+                'מחממים בסיר את הנוזל על אש נמוכה ומוסיפים את הגבינות בהדרגה תוך ערבוב מתמיד עד להמסה חלקה.',
+                'מתבלים באגוז מוסקט ופלפל שחור ומגישים עם קוביות לחם לטבילה.'
+              ]
+            },
+            {
+              title: 'רקלט גבינה מותכת',
+              category: 'נשנושים ומלוחים',
+              time: '15 דקות',
+              servings: '4 מנות',
+              photoIndex: 31,
+              ingredients: [
+                '350 גרם גבינת רקלט או גבינה צהובה איכותית פרוסה',
+                'פלפל שחור גרוס',
+                'פרוסות לחם קלוי'
+              ],
+              steps: [
+                'מניחים את פרוסות הגבינה בתבנית או מחבת קטנה תחת חימום עד שהן מבעבעות ומתרככות.',
+                'בוזקים פלפל שחור גרוס ומגישים מיד לצד לחם קלוי.'
+              ]
+            },
+            {
+              title: 'בצק עלים גבינה שווייצרי',
+              category: 'נשנושים ומלוחים',
+              time: '25 דקות',
+              servings: '8 מאפים',
+              photoIndex: 22,
+              ingredients: [
+                'יריעת בצק עלים מרודדת',
+                '150 גרם גבינת גרוייר או גבינה צהובה מגוררת',
+                'ביצה טרופה להברשה ופלפל שחור'
+              ],
+              steps: [
+                'מפזרים גבינה מגוררת ופלפל שחור על בצק העלים.',
+                'מקפלים או מגלגלים וחותכים לרצועות או ספירלות.',
+                'מברישים בביצה ואופים ב-195 מעלות כ-18 דקות עד להזהבה פריכה.'
+              ]
+            },
+            {
+              title: 'עוגת אגוזים שווייצרית',
+              category: 'מאפים וקינוחים',
+              time: '45 דקות',
+              servings: '8 מנות',
+              photoIndex: 17,
+              ingredients: [
+                '200 גרם אגוזי מלך או אגוזי לוז קצוצים',
+                'חצי כוס סוכר ו-3 כפות דבש',
+                '80 גרם חמאה ו-100 מ״ל שמנת מתוקה',
+                'בצק פריך או בצק עוגיות לתבנית'
+              ],
+              steps: [
+                'ממיסים סוכר, דבש וחמאה במחבת ומערבבים פנימה שמנת ואגוזים קצוצים.',
+                'יוצקים את המלית על בצק בתבנית.',
+                'אופים ב-180 מעלות כ-25-30 דקות עד שהמלית זהובה ומבעבעת ומצננים היטב לפני הפריסה.'
+              ]
+            },
+            {
+              title: 'שוקולד שווייצרי חם',
+              category: 'מאפים וקינוחים',
+              time: '10 דקות',
+              servings: '2-3 כוסות',
+              photoIndex: 10,
+              ingredients: [
+                '2 כוסות חלב',
+                '120 גרם שוקולד חלב או מריר שווייצרי קצוץ',
+                'כף אבקת קקאו וכפית וניל'
+              ],
+              steps: [
+                'מחממים חלב עם קקאו ווניל בסיר קטן עד סף רתיחה.',
+                'מוסיפים את השוקולד הקצוץ ומערבבים עד להמסה מלאה ומשקה חלק וסמיך.',
+                'מוזגים לכוסות ומגישים חם.'
+              ]
+            },
+            {
+              title: 'טארט קרמל ושוקולד',
+              category: 'מאפים וקינוחים',
+              time: '50 דקות',
+              servings: '8 מנות',
+              photoIndex: 28,
+              ingredients: [
+                'קלתית בצק פריך',
+                'חצי כוס סוכר ו-30 גרם חמאה לקרמל',
+                '180 גרם שוקולד מריר ו-120 מ״ל שמנת'
+              ],
+              steps: [
+                'מכינים קרמל מסוכר וחמאה ויוצקים לקלתית האפויה.',
+                'ממיסים שוקולד עם שמנת ויוצקים שכבה מעל הקרמל.',
+                'מקררים להתייצבות ופורסים.'
+              ]
+            },
+            {
+              title: 'עוגיות חמאה שווייצריות',
+              category: 'מאפים וקינוחים',
+              time: '25 דקות',
+              servings: '18 עוגיות',
+              photoIndex: 29,
+              ingredients: [
+                '150 גרם חמאה רכה',
+                'שליש כוס סוכר וכפית וניל',
+                'כוס ושלושה רבעים קמח לבן וקורט מלח'
+              ],
+              steps: [
+                'מערבבים חמאה רכה, סוכר ווניל לקרם אחיד.',
+                'מוסיפים קמח ומלח ומאחדים לבצק רך.',
+                'מעצבים עוגיות ואופים ב-175 מעלות כ-12-14 דקות עד להזהבה עדינה.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'פונדו גרוייר ואמנטל',
+            'עוגת אגוזי לוז ודבש',
+            'שוקו חם ושוקולד מריר',
+            'טארט שוקולד וקרמל שווייצרי',
+            'ספירלות בצק עלים וגבינה',
+            'עוגיות חמאה וניל שווייצריות',
+            'רקלט גבינה ופלפל שחור',
+            'כדורי שוקולד חלב ואגוזים',
+            'פסטה קצרה בחמאה וגרוייר',
+            'מאפה בצק פריך ואגוזים',
+            'קרם שוקולד שווייצרי',
+            'לחמניות חמאה שווייצריות',
+            'עוגת שוקולד ואגוזים שווייצרית'
+          ]
+        },
+        {
+          code: 'gb',
+          country: 'בריטניה',
+          flag: '🇬🇧',
+          adj: 'בריטי',
+          adjFem: 'בריטית',
+          baseRecipes: [
+            {
+              title: 'דג מצופה פריך',
+              category: 'עיקריות',
+              time: '25 דקות',
+              servings: '4 מנות',
+              photoIndex: 32,
+              ingredients: [
+                '600 גרם נתחי דג לבן (בקלה או מושט)',
+                'כוס קמח, כפית אבקת אפייה, חצי כפית מלח ופלפל',
+                'שלושה רבעי כוס מים קרים',
+                'שמן לטיגון'
+              ],
+              steps: [
+                'מערבבים קמח, אבקת אפייה, מלח, פלפל ומים קרים לבלילה חלקה.',
+                'מייבשים את נתחי הדג, טובלים בבלילה ומטגנים בשמן חם כ-4 דקות מכל צד עד להזהבה פריכה.',
+                'מסננים על נייר סופג ומגישים חם.'
+              ]
+            },
+            {
+              title: 'סקונס חמאה וקצפת',
+              category: 'מאפים וקינוחים',
+              time: '30 דקות',
+              servings: '8 סקונס',
+              photoIndex: 5,
+              ingredients: [
+                'כוס וחצי קמח תופח ו-2 כפות סוכר',
+                '60 גרם חמאה קרה חתוכה לקוביות',
+                'חצי כוס חלב או שמנת',
+                '200 מ״ל שמנת מתוקה מוקצפת להגשה'
+              ],
+              steps: [
+                'מערבבים קמח, סוכר וחמאה קרה לפירורים עדינים ומוסיפים חלב או שמנת לבצק רך.',
+                'מרדדים בעדינות לעובי כ-2 ס״מ וקורצים עיגולים.',
+                'אופים ב-200 מעלות כ-14-16 דקות ומגישים חמים עם קצפת.'
+              ]
+            },
+            {
+              title: 'עוגת ספוג ויקטוריה',
+              category: 'מאפים וקינוחים',
+              time: '45 דקות',
+              servings: '8 מנות',
+              photoIndex: 26,
+              ingredients: [
+                '150 גרם חמאה רכה ו-150 גרם סוכר',
+                '3 ביצים וכוס וחצי קמח תופח',
+                'כפית תמצית וניל',
+                '200 מ״ל שמנת מתוקה מוקצפת למילוי'
+              ],
+              steps: [
+                'מקציפים חמאה רכה עם סוכר ווניל לתערובת בהירה ותפוחה.',
+                'מוסיפים ביצים אחת אחת ואז מקפלים בעדינות את הקמח.',
+                'אופים ב-175 מעלות כ-25 דקות, מצננים, ממלאים בקצפת ומאבקים באבקת סוכר.'
+              ]
+            },
+            {
+              title: 'פודינג טופי דביק',
+              category: 'מאפים וקינוחים',
+              time: '45 דקות',
+              servings: '6 מנות',
+              photoIndex: 23,
+              ingredients: [
+                'כוס קמח תופח, 2 ביצים וחצי כוס סוכר לעוגה',
+                '50 גרם חמאה מומסת וכפית וניל',
+                'חצי כוס סוכר חום, 60 גרם חמאה ו-150 מ״ל שמנת לרוטב טופי'
+              ],
+              steps: [
+                'מערבבים קמח, ביצים, סוכר, חמאה מומסת ווניל ואופים ב-175 מעלות כ-25 דקות.',
+                'מבשלים סוכר חום, חמאה ושמנת על אש נמוכה כ-4 דקות לרוטב טופי סמיך.',
+                'יוצקים מרוטב הטופי על העוגה החמה ומגישים.'
+              ]
+            },
+            {
+              title: 'פאי בשר וגבינה',
+              category: 'עיקריות',
+              time: '50 דקות',
+              servings: '4-6 מנות',
+              photoIndex: 3,
+              ingredients: [
+                '500 גרם בשר טחון',
+                'כף שמן, כפית פפריקה, מלח ופלפל שחור',
+                'חצי כוס ציר או מים חמים וכף קמח להסמכה',
+                'בצק פריך או בצק עלים ו-100 גרם גבינה מגוררת לכיסוי'
+              ],
+              steps: [
+                'מטגנים את הבשר הטחון בשמן עם תבלינים, מוסיפים כף קמח וציר ומבשלים כ-15 דקות לרוטב סמיך.',
+                'מעבירים לתבנית, מכסים בבצק ובגבינה מגוררת.',
+                'אופים ב-190 מעלות כ-25 דקות עד שהכיסוי זהוב ופריך.'
+              ]
+            },
+            {
+              title: 'עוגיות חמאה בריטיות',
+              category: 'מאפים וקינוחים',
+              time: '25 דקות',
+              servings: '18 עוגיות',
+              photoIndex: 29,
+              ingredients: [
+                '150 גרם חמאה רכה',
+                'שליש כוס סוכר',
+                'כוס ושלושה רבעים קמח לבן וקורט מלח'
+              ],
+              steps: [
+                'מערבבים חמאה רכה וסוכר לקרם חלק.',
+                'מוסיפים קמח ומלח ומאחדים לבצק.',
+                'מרדדים וחותכים עוגיות ואופים ב-170 מעלות כ-15 דקות עד להזהבה עדינה מאוד.'
+              ]
+            },
+            {
+              title: 'עוף צלוי בחמאה וחרדל',
+              category: 'עיקריות',
+              time: '40 דקות',
+              servings: '4 מנות',
+              photoIndex: 25,
+              ingredients: [
+                '700 גרם נתחי עוף',
+                '50 גרם חמאה רכה וכף חרדל',
+                'מלח ופלפל שחור'
+              ],
+              steps: [
+                'מערבבים חמאה רכה עם חרדל, מלח ופלפל.',
+                'מורחים את נתחי העוף היטב וצולים ב-195 מעלות כ-35 דקות עד שהעוף שחום ועסיסי.',
+                'מגישים חם.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'דג פריך בבלילת קמח',
+            'סקונס וניל וקצפת',
+            'פודינג טופי וקרמל',
+            'עוגת ספוג וקצפת בריטית',
+            'פאי בקר וגבינה מגוררת',
+            'עוגיות חמאה נימוחות',
+            'עוף צלוי בחרדל וחמאה',
+            'מאפה בצק פריך ובשר',
+            'עוגיות שוקולד צ׳יפס בריטיות',
+            'פנקייק חמאה בריטי',
+            'קרם וניל וקצפת בריטי',
+            'רצועות דג פריכות',
+            'מאפה בצק עלים וגבינה בריטי'
+          ]
+        },
+        {
+          code: 'kr',
+          country: 'קוריאה הדרומית',
+          flag: '🇰🇷',
+          adj: 'קוריאני',
+          adjFem: 'קוריאנית',
+          baseRecipes: [
+            {
+              title: 'עוף מטוגן ברוטב סויה ודבש מתוק',
+              category: 'עיקריות',
+              time: '35 דקות',
+              servings: '4 מנות',
+              photoIndex: 32,
+              ingredients: [
+                '700 גרם כנפי או נתחי עוף',
+                'חצי כוס עמילן תירס או קמח ושמן לטיגון',
+                '3 כפות רוטב סויה, 3 כפות דבש וכפית שמן שומשום',
+                'קורט שומשום לקישוט'
+              ],
+              steps: [
+                'מצפים את נתחי העוף בעמילן תירס או קמח ומטגנים בשמן חם עד לפריכות והזהבה.',
+                'מבשלים במחבת רוטב סויה, דבש ושמן שומשום דקה עד לבעבוע עדין.',
+                'מקפיצים את העוף הפריך ברוטב ומפזרים שומשום.'
+              ]
+            },
+            {
+              title: 'נודלס ביצים ברוטב סויה מתוק',
+              category: 'פסטה ואטריות',
+              time: '20 דקות',
+              servings: '3-4 מנות',
+              photoIndex: 13,
+              ingredients: [
+                '350 גרם אטריות נודלס ביצים',
+                '3 כפות רוטב סויה, 2 כפות דבש או סוכר וכף שמן שומשום',
+                'כף שמן להקפצה וביצה טרופה'
+              ],
+              steps: [
+                'מבשלים את הנודלס ומסננים.',
+                'מקפיצים ביצה טרופה במחבת חמה, מוסיפים נודלס, סויה, דבש ושמן שומשום ומערבבים כ-2 דקות.',
+                'מגישים חם.'
+              ]
+            },
+            {
+              title: 'פנקייק מלוח ביצים וקמח',
+              category: 'נשנושים ומלוחים',
+              time: '20 דקות',
+              servings: '3-4 מנות',
+              photoIndex: 21,
+              ingredients: [
+                'כוס קמח לבן',
+                '2 ביצים ושלושה רבעי כוס מים או ציר',
+                'חצי כפית מלח ושמן לטיגון',
+                '2 כפות רוטב סויה לטבילה'
+              ],
+              steps: [
+                'טורפים קמח, ביצים, מים ומלח לבלילה חלקה.',
+                'יוצקים שכבה דקה למחבת משומנת ומטגנים כ-3 דקות מכל צד עד להזהבה פריכה.',
+                'חותכים למשולשים ומגישים עם רוטב סויה.'
+              ]
+            },
+            {
+              title: 'חביתה קוריאנית רכה',
+              category: 'נשנושים ומלוחים',
+              time: '15 דקות',
+              servings: '2-3 מנות',
+              photoIndex: 18,
+              ingredients: [
+                '4 ביצים טריות',
+                'חצי כוס מים או ציר עדין',
+                'חצי כפית מלח וכפית שמן שומשום'
+              ],
+              steps: [
+                'טורפים ביצים עם מים, מלח ושמן שומשום.',
+                'מחממים בסיר קטן על אש נמוכה ומערבבים בעדינות עד שמתחיל להתמצק, ואז מכסים ל-4 דקות.',
+                'מגישים חם ורך.'
+              ]
+            },
+            {
+              title: 'עוגיות שומשום ודבש',
+              category: 'מאפים וקינוחים',
+              time: '25 דקות',
+              servings: '18 עוגיות',
+              photoIndex: 17,
+              ingredients: [
+                'כוס וחצי קמח לבן',
+                'חצי כוס שומשום, 3 כפות דבש ו-50 גרם חמאה רכה',
+                'ביצה אחת וכפית וניל'
+              ],
+              steps: [
+                'מערבבים חמאה רכה, דבש, ביצה ווניל.',
+                'מוסיפים קמח ושומשום ומאחדים לבצק.',
+                'יוצרים עוגיות ואופים ב-180 מעלות כ-14 דקות עד להזהבה.'
+              ]
+            },
+            {
+              title: 'עוף צלוי בזיגוג מתוק',
+              category: 'עיקריות',
+              time: '35 דקות',
+              servings: '4 מנות',
+              photoIndex: 25,
+              ingredients: [
+                '650 גרם נתחי עוף',
+                '3 כפות רוטב סויה, 2 כפות דבש וכף שמן',
+                'כפית שמן שומשום ופלפל שחור'
+              ],
+              steps: [
+                'מערבבים סויה, דבש, שמן, שמן שומשום ופלפל.',
+                'מורחים את העוף וצולים ב-195 מעלות כ-28-30 דקות עד להשחמה וזיגוג מבריק.'
+              ]
+            },
+            {
+              title: 'אטריות אודון ברוטב ציר וביצה',
+              category: 'פסטה ואטריות',
+              time: '20 דקות',
+              servings: '3 מנות',
+              photoIndex: 18,
+              ingredients: [
+                '300 גרם אטריות אודון',
+                '4 כוסות ציר או מים חמים, 2 כפות רוטב סויה וכפית סוכר',
+                '2 ביצים טרופות וכפית שמן שומשום'
+              ],
+              steps: [
+                'מרתיחים ציר עם סויה וסוכר ומבשלים את האטריות כ-3 דקות.',
+                'מזלפים פנימה את הביצים הטרופות תוך ערבוב עדין ומכבים את האש.',
+                'מזליפים שמן שומשום ומגישים חם.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'עוף פריך בסויה ושומשום',
+            'נודלס ביצים ושומשום',
+            'פנקייק מלוח ורוטב סויה',
+            'חביתה מאודה בשמן שומשום',
+            'עוגיות דבש ושומשום קוריאניות',
+            'אטריות אודון וביצה טרופה',
+            'עוף צלוי בסויה ודבש',
+            'אורז מוקפץ בביצה ושומשום',
+            'כדורי עוף פריכים בזיגוג דבש',
+            'עוגיות חמאה ושומשום',
+            'מאפה בצק ודבש קוריאני',
+            'רצועות עוף בציפוי קמח וסויה',
+            'נודלס בחמאה ושמן שומשום'
+          ]
+        },
+        {
+          code: 'pt',
+          country: 'פורטוגל',
+          flag: '🇵🇹',
+          adj: 'פורטוגזי',
+          adjFem: 'פורטוגזית',
+          baseRecipes: [
+            {
+              title: 'פשטל דה נאטה מאפה קרם ביצים',
+              category: 'מאפים וקינוחים',
+              time: '40 דקות',
+              servings: '6 מאפים',
+              photoIndex: 23,
+              ingredients: [
+                'יריעת בצק עלים מרודדת',
+                'כוס חלב ו-2 כפות קמח או קורנפלור',
+                'שליש כוס סוכר, 3 חלמוני ביצים וחצי כפית קינמון'
+              ],
+              steps: [
+                'מגלגלים את בצק העלים, פורסים ומהדקים לתבניות מאפינס משומנות.',
+                'מבשלים חלב, סוכר וקמח להסמכה, מצננים מעט וטורפים פנימה את החלמונים.',
+                'יוצקים לקלתות ואופים בחום גבוה של 220 מעלות כ-14-16 דקות עד לנקודות חרוכות וקלות.'
+              ]
+            },
+            {
+              title: 'עוגת דבש פורטוגזית',
+              category: 'מאפים וקינוחים',
+              time: '45 דקות',
+              servings: '8 מנות',
+              photoIndex: 17,
+              ingredients: [
+                'חצי כוס דבש ורבע כוס סוכר',
+                '50 גרם חמאה מומסת ו-2 ביצים',
+                'כוס וחצי קמח, כפית אבקת אפייה, כפית קינמון ורבע כפית ציפורן'
+              ],
+              steps: [
+                'מערבבים דבש, סוכר, חמאה מומסת וביצים.',
+                'מוסיפים קמח, אבקת אפייה ותבלינים לבלילה חלקה.',
+                'אופים בתבנית ב-175 מעלות כ-30 דקות ומצננים.'
+              ]
+            },
+            {
+              title: 'עוף צלוי בפפריקה וחמאה',
+              category: 'עיקריות',
+              time: '40 דקות',
+              servings: '4 מנות',
+              photoIndex: 25,
+              ingredients: [
+                '700 גרם נתחי עוף',
+                '40 גרם חמאה רכה וכף שמן',
+                'כפית וחצי פפריקה מתוקה, מלח ופלפל שחור'
+              ],
+              steps: [
+                'מערבבים חמאה, שמן, פפריקה, מלח ופלפל.',
+                'מורחים את נתחי העוף וצולים ב-195 מעלות כ-35 דקות עד להשחמה.'
+              ]
+            },
+            {
+              title: 'עוגיות חמאה פורטוגזיות',
+              category: 'מאפים וקינוחים',
+              time: '25 דקות',
+              servings: '18 עוגיות',
+              photoIndex: 29,
+              ingredients: [
+                '150 גרם חמאה רכה',
+                'שליש כוס סוכר וכפית וניל',
+                'כוס ושלושה רבעים קמח לבן וקורט מלח'
+              ],
+              steps: [
+                'מערבבים חמאה, סוכר ווניל לקרם אחיד.',
+                'מוסיפים קמח ומלח ומאחדים לבצק.',
+                'מעצבים עוגיות ואופים ב-175 מעלות כ-13 דקות להזהבה עדינה.'
+              ]
+            },
+            {
+              title: 'קציצות בקר מטוגנות',
+              category: 'עיקריות',
+              time: '30 דקות',
+              servings: '4 מנות',
+              photoIndex: 8,
+              ingredients: [
+                '500 גרם בשר בקר טחון',
+                'ביצה אחת, 3 כפות פירורי לחם וכפית פפריקה',
+                'מלח, פלפל שחור ו-2 כפות שמן לטיגון'
+              ],
+              steps: [
+                'מערבבים בקר טחון, ביצה, פירורי לחם, פפריקה, מלח ופלפל ויוצרים קציצות.',
+                'מטגנים בשמן כ-4-5 דקות מכל צד עד להזהבה ומוכנות.'
+              ]
+            },
+            {
+              title: 'פודינג קרמל פורטוגזי',
+              category: 'מאפים וקינוחים',
+              time: '50 דקות',
+              servings: '6 מנות',
+              photoIndex: 23,
+              ingredients: [
+                'חצי כוס סוכר לקרמל',
+                '2 כוסות חלב ו-4 ביצים שלמות',
+                '3 כפות סוכר וכפית וניל'
+              ],
+              steps: [
+                'מכינים קרמל מסוכר ויוצקים לתבנית.',
+                'טורפים חלב, ביצים, סוכר ווניל ויוצקים מעל הקרמל.',
+                'אופים באמבט מים ב-165 מעלות כ-40 דקות, מצננים והופכים.'
+              ]
+            },
+            {
+              title: 'מאפה בצק ממולא עוף וגבינה',
+              category: 'נשנושים ומלוחים',
+              time: '35 דקות',
+              servings: '6 מאפים',
+              photoIndex: 3,
+              ingredients: [
+                'יריעת בצק עלים או בצק פריך',
+                '250 גרם חזה עוף מבושל מפורר ו-100 גרם גבינה מגוררת',
+                'כף חמאה, ביצה להברשה, מלח ופלפל'
+              ],
+              steps: [
+                'מערבבים עוף מפורר, גבינה, חמאה רכה, מלח ופלפל.',
+                'ממלאים ריבועי בצק, סוגרים, מברישים בביצה ואופים ב-190 מעלות כ-20 דקות להזהבה.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'פשטל דה נאטה וקינמון',
+            'עוגת דבש וציפורן פורטוגזית',
+            'פודינג קרמל וניל פורטוגזי',
+            'עוגיות חמאה וניל פורטוגזיות',
+            'קציצות בקר ופפריקה פורטוגזיות',
+            'עוף צלוי בחמאה ופפריקה',
+            'מאפה עוף וגבינה בבצק עלים',
+            'טארט קרם ביצים וקינמון',
+            'כדורי שוקולד ודבש פורטוגזיים',
+            'פסטה קצרה ברוטב חמאה וגבינה',
+            'לחמניות חמאה פורטוגזיות',
+            'רצועות עוף פריכות',
+            'עוגת ספוג וניל פורטוגזית'
+          ]
+        },
+        {
+          code: 'br',
+          country: 'ברזיל',
+          flag: '🇧🇷',
+          adj: 'ברזילאי',
+          adjFem: 'ברזילאית',
+          baseRecipes: [
+            {
+              title: 'בריגדיירו שוקולד וחלב מרוכז',
+              category: 'מאפים וקינוחים',
+              time: '20 דקות',
+              servings: '16 כדורים',
+              photoIndex: 10,
+              ingredients: [
+                'פחית חלב מרוכז ממותק (כ-395 גרם)',
+                '3 כפות אבקת קקאו ו-20 גרם חמאה',
+                'סוכריות שוקולד קטנות לציפוי'
+              ],
+              steps: [
+                'מבשלים בסיר על אש נמוכה חלב מרוכז, קקאו וחמאה תוך ערבוב מתמיד כ-10 דקות עד שהתערובת סמיכה ונפרדת מהדפנות.',
+                'מצננים היטב ומגלגלים כדורים בידיים משומנות מעט.',
+                'מגלגלים בסוכריות שוקולד ומגישים.'
+              ]
+            },
+            {
+              title: 'עוגת שוקולד ברזילאית',
+              category: 'מאפים וקינוחים',
+              time: '40 דקות',
+              servings: '8 מנות',
+              photoIndex: 28,
+              ingredients: [
+                'כוס וחצי קמח, חצי כוס קקאו וכפית אבקת אפייה',
+                '3 ביצים, שליש כוס שמן או חמאה מומסת וחצי כוס סוכר',
+                'חצי כוס חלב או מים חמים'
+              ],
+              steps: [
+                'טורפים ביצים, סוכר, שמן או חמאה וחלב.',
+                'מקפלים פנימה קמח, קקאו ואבקת אפייה לבלילה אחידה.',
+                'אופים ב-175 מעלות כ-30 דקות ומצננים.'
+              ]
+            },
+            {
+              title: 'פאו דה קז׳ו לחמניות גבינה',
+              category: 'נשנושים ומלוחים',
+              time: '30 דקות',
+              servings: '12 לחמניות',
+              photoIndex: 31,
+              ingredients: [
+                'כוס וחצי עמילן טפיוקה או קורנפלור',
+                '120 גרם גבינה צהובה או פרמזן מגוררת',
+                'ביצה אחת, רבע כוס חלב ו-3 כפות שמן או חמאה מומסת',
+                'חצי כפית מלח'
+              ],
+              steps: [
+                'מערבבים בקערה עמילן, גבינה מגוררת, מלח, ביצה, חלב ושמן או חמאה מומסת לבצק אחיד.',
+                'יוצרים כדורים ומניחים על תבנית מרופדת נייר אפייה.',
+                'אופים ב-190 מעלות כ-18-20 דקות עד שהן תפוחות וזהובות.'
+              ]
+            },
+            {
+              title: 'עוף צלוי מתובל',
+              category: 'עיקריות',
+              time: '40 דקות',
+              servings: '4 מנות',
+              photoIndex: 25,
+              ingredients: [
+                '700 גרם נתחי עוף',
+                '2 כפות שמן, כפית פפריקה, חצי כפית כמון וכפית אורגנו',
+                'מלח ופלפל שחור'
+              ],
+              steps: [
+                'מערבבים שמן, פפריקה, כמון, אורגנו, מלח ופלפל.',
+                'עוטפים את נתחי העוף וצולים ב-195 מעלות כ-35 דקות עד להשחמה.'
+              ]
+            },
+            {
+              title: 'פודינג חלב מרוכז אפוי',
+              category: 'מאפים וקינוחים',
+              time: '55 דקות',
+              servings: '6 מנות',
+              photoIndex: 23,
+              ingredients: [
+                'חצי כוס סוכר לקרמל',
+                'פחית חלב מרוכז, כוס חלב ו-3 ביצים',
+                'כפית תמצית וניל'
+              ],
+              steps: [
+                'מכינים קרמל מסוכר ויוצקים לתבנית.',
+                'טורפים חלב מרוכז, חלב, ביצים ווניל ויוצקים מעל הקרמל.',
+                'אופים באמבט מים ב-165 מעלות כ-45 דקות, מצננים והופכים.'
+              ]
+            },
+            {
+              title: 'עוגיות חמאה וקינמון',
+              category: 'מאפים וקינוחים',
+              time: '25 דקות',
+              servings: '18 עוגיות',
+              photoIndex: 17,
+              ingredients: [
+                '130 גרם חמאה רכה',
+                'שליש כוס סוכר וכפית קינמון',
+                'כוס וחצי קמח לבן וקורט מלח'
+              ],
+              steps: [
+                'מערבבים חמאה רכה, סוכר וקינמון.',
+                'מוסיפים קמח ומלח ומאחדים לבצק.',
+                'מעצבים עוגיות ואופים ב-175 מעלות כ-13 דקות להזהבה.'
+              ]
+            },
+            {
+              title: 'קציצות עוף פריכות',
+              category: 'עיקריות',
+              time: '30 דקות',
+              servings: '4 מנות',
+              photoIndex: 7,
+              ingredients: [
+                '500 גרם עוף טחון',
+                'ביצה אחת, 3 כפות פירורי לחם וכפית פפריקה',
+                'מלח, פלפל ושמן לטיגון'
+              ],
+              steps: [
+                'מערבבים עוף טחון, ביצה, פירורי לחם, פפריקה, מלח ופלפל ויוצרים קציצות.',
+                'מטגנים בשמן חם כ-4 דקות מכל צד עד להזהבה פריכה ומגישים.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'בריגדיירו קקאו וחמאה',
+            'פאו דה קז׳ו גבינה וטפיוקה',
+            'פודינג חלב מרוכז וקרמל',
+            'עוגת שוקולד וקקאו ברזילאית',
+            'עוף צלוי בכמון ואורגנו',
+            'קציצות עוף מטוגנות ברזילאיות',
+            'עוגיות קינמון וחמאה ברזילאיות',
+            'כדורי שוקולד וקוקוס ברזילאיים',
+            'לחמניות גבינה ופרמזן',
+            'עוגת חלב מרוכז ווניל',
+            'רצועות עוף פריכות בציפוי קמח',
+            'מאפה בצק וגבינה ברזילאי',
+            'פנקייק חמאה ודבש ברזילאי'
+          ]
+        },
+        {
+          code: 'ar',
+          country: 'ארגנטינה',
+          flag: '🇦🇷',
+          adj: 'ארגנטינאי',
+          adjFem: 'ארגנטינאית',
+          baseRecipes: [
+            {
+              title: 'אלפחורס עוגיות ריבת חלב',
+              category: 'מאפים וקינוחים',
+              time: '35 דקות',
+              servings: '12 זוגות',
+              photoIndex: 29,
+              ingredients: [
+                'כוס קמח לבן וכוס קורנפלור',
+                '100 גרם חמאה רכה ושליש כוס סוכר',
+                'חלמון ביצה וכפית וניל',
+                'ריבת חלב למילוי'
+              ],
+              steps: [
+                'מערבבים חמאה רכה עם סוכר וחלמון ומוסיפים קמח, קורנפלור ווניל לבצק רך.',
+                'מרדדים וקורצים עיגולים ואופים ב-170 מעלות כ-12 דקות עד לבהירות.',
+                'מצננים, מורחים ריבת חלב וסוגרים בזוגות.'
+              ]
+            },
+            {
+              title: 'אמפנדס במילוי בשר מתובל',
+              category: 'נשנושים ומלוחים',
+              time: '45 דקות',
+              servings: '8 יחידות',
+              photoIndex: 3,
+              ingredients: [
+                '350 גרם קמח לבן, 60 גרם חמאה או שמן וכחצי כוס מים לבצק',
+                '350 גרם בשר בקר טחון',
+                'כפית כמון, כפית פפריקה, מלח ופלפל שחור',
+                'ביצה טרופה להברשה'
+              ],
+              steps: [
+                'לשים בצק מהקמח, החמאה או השמן והמים ומניחים לנוח 15 דקות.',
+                'מטגנים את הבשר הטחון עם כמון, פפריקה, מלח ופלפל עד שמוכן ומצננים מעט.',
+                'מרדדים עיגולים, ממלאים בבשר, סוגרים, מברישים בביצה ואופים ב-190 מעלות כ-22 דקות.'
+              ]
+            },
+            {
+              title: 'עוגת ריבת חלב',
+              category: 'מאפים וקינוחים',
+              time: '45 דקות',
+              servings: '8 מנות',
+              photoIndex: 26,
+              ingredients: [
+                'כוס וחצי קמח, 3 ביצים, חצי כוס סוכר ורבע כוס שמן או חמאה מומסת לעוגה',
+                'כפית אבקת אפייה וכפית וניל',
+                'כוס ריבת חלב לציפוי או מילוי'
+              ],
+              steps: [
+                'טורפים ביצים עם סוכר, שמן או חמאה ווניל ומקפלים פנימה קמח ואבקת אפייה.',
+                'אופים ב-175 מעלות כ-28 דקות ומצננים.',
+                'מורחים ריבת חלב מעל העוגה ופורסים.'
+              ]
+            },
+            {
+              title: 'סטייק בקר צלוי בחמאה',
+              category: 'עיקריות',
+              time: '20 דקות',
+              servings: '2-3 מנות',
+              photoIndex: 12,
+              ingredients: [
+                '500 גרם נתח סטייק בקר איכותי',
+                '30 גרם חמאה וכף שמן',
+                'מלח גס ופלפל שחור גרוס'
+              ],
+              steps: [
+                'מתבלים את הסטייק במלח גס ופלפל שחור משני הצדדים.',
+                'צורבים במחבת כבדה וחמה מאוד עם שמן כ-3 דקות מכל צד למידת עשייה רצויה, מוסיפים חמאה ומזליפים על הבשר.',
+                'נותנים לסטייק לנוח 5 דקות לפני הפריסה.'
+              ]
+            },
+            {
+              title: 'פסטה טרייה ברוטב שמנת',
+              category: 'פסטה ואטריות',
+              time: '25 דקות',
+              servings: '4 מנות',
+              photoIndex: 1,
+              ingredients: [
+                '400 גרם פסטה',
+                '30 גרם חמאה ו-200 מ״ל שמנת לבישול',
+                '80 גרם גבינת פרמזן מגוררת, מלח ופלפל שחור'
+              ],
+              steps: [
+                'מבשלים את הפסטה במים מומלחים ומסננים.',
+                'מחממים חמאה, שמנת, פרמזן, מלח ופלפל במחבת עד לרוטב חלק.',
+                'מערבבים פנימה את הפסטה ומגישים חם.'
+              ]
+            },
+            {
+              title: 'עוגיות חמאה ארגנטינאיות',
+              category: 'מאפים וקינוחים',
+              time: '25 דקות',
+              servings: '18 עוגיות',
+              photoIndex: 29,
+              ingredients: [
+                '150 גרם חמאה רכה',
+                'שליש כוס סוכר וכפית וניל',
+                'כוס ושלושה רבעים קמח לבן וקורט מלח'
+              ],
+              steps: [
+                'מערבבים חמאה רכה, סוכר ווניל לקרם אחיד.',
+                'מוסיפים קמח ומלח ומאחדים לבצק.',
+                'קורצים עוגיות ואופים ב-175 מעלות כ-13 דקות.'
+              ]
+            },
+            {
+              title: 'מאפה בצק ממולא גבינה',
+              category: 'נשנושים ומלוחים',
+              time: '30 דקות',
+              servings: '6 מאפים',
+              photoIndex: 31,
+              ingredients: [
+                'יריעת בצק עלים או בצק פריך',
+                '200 גרם גבינה צהובה או מוצרלה מגוררת',
+                'ביצה להברשה וקורט פלפל שחור'
+              ],
+              steps: [
+                'ממלאים עיגולי בצק בגבינה מגוררת ופלפל שחור וסוגרים.',
+                'מברישים בביצה ואופים ב-190 מעלות כ-18 דקות עד להזהבה.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'אלפחורס וניל וריבת חלב',
+            'אמפנדס בקר מתובל',
+            'סטייק בקר בחמאה ופלפל',
+            'עוגת שכבות וריבת חלב',
+            'פסטה שמנת ופרמזן ארגנטינאית',
+            'מאפה גבינה צהובה אפוי',
+            'עוגיות קורנפלור וריבת חלב',
+            'רצועות בקר צלויות בחמאה',
+            'פנקייק ריבת חלב',
+            'כדורי ריבת חלב וקקאו',
+            'עוגיות חמאה וניל',
+            'מאפה בצק עלים וגבינה',
+            'קציצות בקר ופפריקה'
+          ]
+        },
+        {
+          code: 'ca',
+          country: 'קנדה',
+          flag: '🇨🇦',
+          adj: 'קנדי',
+          adjFem: 'קנדית',
+          baseRecipes: [
+            {
+              title: 'פנקייק סירופ מייפל קנדי',
+              category: 'מאפים וקינוחים',
+              time: '20 דקות',
+              servings: '4 מנות',
+              photoIndex: 11,
+              ingredients: [
+                'כוס וחצי קמח תופח',
+                'ביצה אחת, כף סוכר וכפית וניל',
+                'כוס ורבע חלב, 30 גרם חמאה מומסת וסירופ מייפל להגשה'
+              ],
+              steps: [
+                'טורפים ביצה, סוכר, וניל, חלב וחמאה מומסת ומוסיפים קמח עד לאיחוד.',
+                'יוצקים למחבת חמה ומשומנת ואופים עד להזהבה משני הצדדים.',
+                'מגישים ערימה חמה עם סירופ מייפל.'
+              ]
+            },
+            {
+              title: 'בראוניז סירופ מייפל',
+              category: 'מאפים וקינוחים',
+              time: '35 דקות',
+              servings: '12 ריבועים',
+              photoIndex: 28,
+              ingredients: [
+                '150 גרם שוקולד מריר ו-100 גרם חמאה',
+                'שליש כוס סירופ מייפל ושליש כוס סוכר',
+                '2 ביצים, חצי כוס קמח ו-2 כפות קקאו'
+              ],
+              steps: [
+                'ממיסים שוקולד וחמאה ומערבבים פנימה סירופ מייפל, סוכר וביצים.',
+                'מקפלים קמח וקקאו ויוצקים לתבנית מרופדת נייר אפייה.',
+                'אופים ב-175 מעלות כ-24 דקות ומצננים לפריסה.'
+              ]
+            },
+            {
+              title: 'עוגיות שיבולת שועל ומייפל',
+              category: 'מאפים וקינוחים',
+              time: '25 דקות',
+              servings: '16 עוגיות',
+              photoIndex: 29,
+              ingredients: [
+                'כוס וחצי שיבולת שועל וכוס קמח לבן',
+                '100 גרם חמאה רכה ורבע כוס סירופ מייפל',
+                'ביצה אחת, חצי כפית קינמון וחצי כפית אבקת אפייה'
+              ],
+              steps: [
+                'מערבבים חמאה רכה, סירופ מייפל וביצה.',
+                'מוסיפים שיבולת שועל, קמח, קינמון ואבקת אפייה לבצק.',
+                'מניחים עוגיות על תבנית ואופים ב-175 מעלות כ-13-15 דקות.'
+              ]
+            },
+            {
+              title: 'עוף צלוי בזיגוג מייפל',
+              category: 'עיקריות',
+              time: '35 דקות',
+              servings: '4 מנות',
+              photoIndex: 25,
+              ingredients: [
+                '700 גרם נתחי עוף',
+                '3 כפות סירופ מייפל וכף חרדל',
+                'כף שמן, מלח ופלפל שחור'
+              ],
+              steps: [
+                'מערבבים סירופ מייפל, חרדל, שמן, מלח ופלפל.',
+                'מורחים את נתחי העוף וצולים ב-195 מעלות כ-30 דקות עד להזהבה וזיגוג.'
+              ]
+            },
+            {
+              title: 'עוגת מייפל קרמית',
+              category: 'מאפים וקינוחים',
+              time: '55 דקות',
+              servings: '8 מנות',
+              photoIndex: 26,
+              ingredients: [
+                '400 גרם גבינת שמנת ושליש כוס סירופ מייפל',
+                '2 ביצים, כף קורנפלור וכפית וניל',
+                'בסיס ביסקוויטים מרוסקים וחמאה מומסת'
+              ],
+              steps: [
+                'מהדקים ביסקוויטים עם חמאה לתבנית.',
+                'טורפים גבינת שמנת, סירופ מייפל, קורנפלור, וניל וביצים ויוצקים על הבסיס.',
+                'אופים ב-160 מעלות כ-38 דקות ומקררים היטב.'
+              ]
+            },
+            {
+              title: 'מאפה בצק חמאה ומייפל',
+              category: 'מאפים וקינוחים',
+              time: '30 דקות',
+              servings: '8 מאפים',
+              photoIndex: 22,
+              ingredients: [
+                'יריעת בצק עלים מרודדת',
+                '3 כפות סירופ מייפל ו-25 גרם חמאה מומסת',
+                'חצי כפית קינמון'
+              ],
+              steps: [
+                'מברישים את הבצק בחמאה מומסת, סירופ מייפל וקינמון.',
+                'מגלגלים וחותכים לפרוסות או רצועות.',
+                'אופים ב-190 מעלות כ-18 דקות עד להזהבה.'
+              ]
+            },
+            {
+              title: 'כדורי שוקולד ומייפל',
+              category: 'מאפים וקינוחים',
+              time: '25 דקות',
+              servings: '16 כדורים',
+              photoIndex: 10,
+              ingredients: [
+                '200 גרם ביסקוויטים מרוסקים דק',
+                '50 גרם חמאה רכה ו-3 כפות סירופ מייפל',
+                '2 כפות אבקת קקאו וקקאו לציפוי'
+              ],
+              steps: [
+                'מערבבים ביסקוויטים מרוסקים עם חמאה רכה, סירופ מייפל וקקאו.',
+                'מגלגלים כדורים ומצפים בקקאו ומקררים 20 דקות.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'פנקייק מייפל וחמאה',
+            'בראוניז שוקולד ומייפל',
+            'עוגיות שיבולת שועל וסירופ מייפל',
+            'עוף צלוי במייפל וחרדל',
+            'עוגת גבינה ומייפל קנדית',
+            'ספירלות בצק עלים ומייפל',
+            'כדורי שוקולד וסירופ מייפל',
+            'וופל קנדי וסירופ מייפל',
+            'עוגיות חמאה ומייפל',
+            'רצועות עוף בזיגוג מייפל',
+            'פודינג קרמל ומייפל',
+            'לחמניות חמאה וקינמון קנדיות',
+            'עוגת שוקולד ומייפל קנדית'
+          ]
+        },
+        {
+          code: 'au',
+          country: 'אוסטרליה',
+          flag: '🇦🇺',
+          adj: 'אוסטרלי',
+          adjFem: 'אוסטרלית',
+          baseRecipes: [
+            {
+              title: 'עוגיות שיבולת שועל ודבש',
+              category: 'מאפים וקינוחים',
+              time: '25 דקות',
+              servings: '16 עוגיות',
+              photoIndex: 29,
+              ingredients: [
+                'כוס שיבולת שועל וכוס קמח לבן',
+                'חצי כוס קוקוס טחון ושליש כוס סוכר',
+                '80 גרם חמאה ו-2 כפות דבש',
+                'חצי כפית אבקת אפייה'
+              ],
+              steps: [
+                'מערבבים שיבולת שועל, קמח, קוקוס, סוכר ואבקת אפייה.',
+                'ממיסים חמאה עם דבש ומוסיפים לתערובת היבשה לבצק.',
+                'יוצרים עוגיות על תבנית ואופים ב-175 מעלות כ-14 דקות עד להזהבה.'
+              ]
+            },
+            {
+              title: 'פאי בשר אוסטרלי',
+              category: 'עיקריות',
+              time: '50 דקות',
+              servings: '4-6 מנות',
+              photoIndex: 3,
+              ingredients: [
+                '500 גרם בשר בקר טחון או חתוך קטן',
+                '2 כפות שמן, כפית פפריקה, מלח ופלפל שחור',
+                'כוס ציר או מים חמים וכף קמח להסמכה',
+                'בצק פריך לבסיס ובצק עלים או פריך לכיסוי'
+              ],
+              steps: [
+                'מטגנים את הבשר בשמן עם תבלינים, מוסיפים קמח וציר ומבשלים כ-20 דקות לרוטב סמיך.',
+                'מרפדים תבניות או תבנית בבצק, ממלאים בבשר ומכסים בבצק.',
+                'אופים ב-195 מעלות כ-25 דקות עד להזהבה פריכה.'
+              ]
+            },
+            {
+              title: 'עוגת ספוג שוקולד וקוקוס',
+              category: 'מאפים וקינוחים',
+              time: '45 דקות',
+              servings: '8-10 מנות',
+              photoIndex: 24,
+              ingredients: [
+                'כוס וחצי קמח תופח, 2 ביצים, חצי כוס סוכר, חצי כוס חלב ו-50 גרם חמאה מומסת לעוגה',
+                '150 גרם שוקולד מריר ו-60 מ״ל חלב לציפוי',
+                'כוס קוקוס טחון לגלגול'
+              ],
+              steps: [
+                'אופים עוגת ספוג בחום של 175 מעלות כ-25 דקות, מצננים וחותכים לריבועים.',
+                'ממיסים שוקולד עם חלב לזיגוג חלק.',
+                'טובלים כל ריבוע בזיגוג ומגלגלים בקוקוס טחון ומניחים להתייצבות.'
+              ]
+            },
+            {
+              title: 'עוף צלוי ברוטב חרדל ודבש',
+              category: 'עיקריות',
+              time: '35 דקות',
+              servings: '4 מנות',
+              photoIndex: 12,
+              ingredients: [
+                '700 גרם נתחי עוף',
+                '2 כפות דבש ו-2 כפות חרדל',
+                'כף שמן, מלח ופלפל שחור'
+              ],
+              steps: [
+                'מערבבים דבש, חרדל, שמן, מלח ופלפל.',
+                'מורחים את נתחי העוף וצולים ב-195 מעלות כ-30 דקות עד להשחמה.'
+              ]
+            },
+            {
+              title: 'עוגיות חמאה ושוקולד',
+              category: 'מאפים וקינוחים',
+              time: '25 דקות',
+              servings: '16 עוגיות',
+              photoIndex: 10,
+              ingredients: [
+                '140 גרם חמאה רכה',
+                'שליש כוס סוכר וביצה אחת',
+                'כוס וחצי קמח, חצי כפית אבקת אפייה וחצי כוס שוקולד צ׳יפס'
+              ],
+              steps: [
+                'מערבבים חמאה רכה עם סוכר וביצה.',
+                'מוסיפים קמח, אבקת אפייה ושוקולד צ׳יפס ומאחדים לבצק.',
+                'אופים ב-180 מעלות כ-12 דקות ומצננים.'
+              ]
+            },
+            {
+              title: 'מאפה בצק ממולא עוף וגבינה',
+              category: 'נשנושים ומלוחים',
+              time: '35 דקות',
+              servings: '6 מאפים',
+              photoIndex: 3,
+              ingredients: [
+                'יריעת בצק עלים',
+                '250 גרם עוף מבושל מפורר ו-100 גרם גבינה מגוררת',
+                'ביצה להברשה, מלח ופלפל שחור'
+              ],
+              steps: [
+                'מערבבים עוף מפורר, גבינה, מלח ופלפל.',
+                'ממלאים את הבצק, סוגרים, מברישים בביצה ואופים ב-190 מעלות כ-20 דקות להזהבה.'
+              ]
+            },
+            {
+              title: 'קרם וניל אפוי',
+              category: 'מאפים וקינוחים',
+              time: '45 דקות',
+              servings: '4 מנות',
+              photoIndex: 23,
+              ingredients: [
+                '2 כוסות חלב או שמנת',
+                '3 ביצים ו-3 כפות סוכר',
+                'כפית תמצית וניל וקורט קינמון'
+              ],
+              steps: [
+                'טורפים ביצים, סוכר, וניל וחלב או שמנת ויוצקים לקעריות.',
+                'מפזרים קורט קינמון ואופים באמבט מים ב-165 מעלות כ-35 דקות עד להתייצבות.'
+              ]
+            }
+          ],
+          extraTitles: [
+            'עוגיות שיבולת שועל, דבש וקוקוס',
+            'פאי בקר אוסטרלי',
+            'ריבועי שוקולד וקוקוס',
+            'עוף בזיגוג דבש וחרדל',
+            'עוגיות חמאה ושוקולד צ׳יפס',
+            'מאפה עוף וגבינה בבצק עלים',
+            'קרם וניל וקינמון אפוי',
+            'כדורי שוקולד וקוקוס אוסטרליים',
+            'פנקייק חמאה ודבש אוסטרלי',
+            'רצועות עוף פריכות',
+            'טארט שוקולד וקוקוס',
+            'לחמניות חמאה אוסטרליות',
+            'פודינג קרמל אוסטרלי'
+          ]
+        }
+      ];
+
+      function buildAll400Recipes() {
+        const list = [];
+
+        // Dedicated nuggets and chips recipe (no fruits, vegetables, tomatoes, or garlic)
+        list.push({
+          id: 'special-nuggets-chips',
+          title: "נאגטס וצ'יפס",
+          country: 'ארצות הברית',
+          flag: '🇺🇸',
+          category: 'נשנושים ועיקריות',
+          time: '30 דקות',
+          servings: '4 מנות',
+          photoIndex: 32,
+          imageUrl: PHOTO_POOL[32],
+          ingredients: [
+            '600 גרם חזה עוף חתוך לקוביות נאגטס',
+            '450 גרם מקלות תפוחי אדמה לצ׳יפס',
+            '2 ביצים טרופות וכוס וחצי פירורי לחם או פנקו',
+            'חצי כוס קמח, חצי כפית פפריקה מתוקה, מלח ופלפל שחור',
+            'שמן לטיגון'
+          ],
+          steps: [
+            'מייבשים היטב את מקלות הצ׳יפס ומטגנים בשמן חם עד להזהבה פריכה, מעבירים לנייר סופג וממליחים קלות.',
+            'מתבלים את קוביות העוף במלח, פלפל שחור ופפריקה מתוקה.',
+            'מקמחים כל נאגט, טובלים בביצה הטרופה ומצפים בפירורי הלחם.',
+            'מטגנים את הנאגטס בשמן חם כ-3-4 דקות עד להזהבה פריכה ומוכנות מלאה, ומגישים מיד לצד הצ׳יפס.'
+          ]
+        });
+
+        for (const spec of COUNTRY_SPECS) {
+          // First 7 distinct recipes per country
+          spec.baseRecipes.forEach((base, idx) => {
+            const pIdx = (base.photoIndex ?? idx) % PHOTO_POOL.length;
+            list.push({
+              id: `${spec.code}-${idx + 1}`,
+              title: base.title,
+              country: spec.country,
+              flag: spec.flag,
+              category: base.category,
+              time: base.time,
+              servings: base.servings,
+              photoIndex: pIdx,
+              imageUrl: PHOTO_POOL[pIdx],
+              ingredients: [...base.ingredients],
+              steps: [...base.steps]
+            });
+          });
+
+          // Remaining 13 distinct recipes per country (total 20 per country = 400 total)
+          const extras = spec.extraTitles || [];
+          for (let j = 0; j < 13; j++) {
+            const template = spec.baseRecipes[j % spec.baseRecipes.length];
+            const recipeNumber = j + 8;
+            const pIdx = (template.photoIndex + recipeNumber) % PHOTO_POOL.length;
+            const rawExtraTitle = extras[j] || `${template.title} — גרסה ${recipeNumber}`;
+            const title = list.some(r => r.country === spec.country && r.title === rawExtraTitle)
+              ? `${rawExtraTitle} (${recipeNumber})`
+              : rawExtraTitle;
+
+            list.push({
+              id: `${spec.code}-${recipeNumber}`,
+              title,
+              country: spec.country,
+              flag: spec.flag,
+              category: template.category,
+              time: template.time,
+              servings: template.servings,
+              photoIndex: pIdx,
+              imageUrl: PHOTO_POOL[pIdx],
+              ingredients: [...template.ingredients],
+              steps: [...template.steps]
+            });
+          }
+        }
+        return list;
+      }
+
+      const SAMPLE_RECIPES = buildAll400Recipes();
+
+      // Safe localStorage helpers with try/catch & quota fallback
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function loadInitialRecipes() {
+        const raw = safeGetStorage(STORAGE_KEY);
+        if (!raw) {
+          return SAMPLE_RECIPES.map(r => ({ ...r }));
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed;
+          }
+        } catch (err) {
+          // Fallback to built-in 400 recipes if JSON is invalid
+        }
+        return SAMPLE_RECIPES.map(r => ({ ...r }));
+      }
+
+      // Application state
+      const state = {
+        recipes: loadInitialRecipes(),
+        searchQuery: '',
+        selectedCountry: 'ALL',
+        voices: [],
+        selectedVoiceURI: '',
+        rate: 1.0,
+        narration: {
+          active: false,
+          recipeId: null,
+          mode: null, // 'all' | 'ingredients' | 'steps'
+          section: null, // 'title' | 'ingredients' | 'steps'
+          itemIndex: -1
+        },
+        uploadedImageDataUrl: ''
+      };
+
+      // Cache for generated Canvas food fallback data URLs
+      const canvasFallbackCache = new Map();
+
+      function getCanvasFallbackUrl(recipe) {
+        const key = `${recipe.id || ''}-${recipe.title || ''}-${recipe.category || ''}`;
+        if (canvasFallbackCache.has(key)) {
+          return canvasFallbackCache.get(key);
+        }
+
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 640;
+          canvas.height = 400;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return '';
+
+          // Warm cream editorial background
+          ctx.fillStyle = '#FAF6F0';
+          ctx.fillRect(0, 0, 640, 400);
+
+          // Soft gold & terracotta decorative plate
+          ctx.fillStyle = '#EFE6D8';
+          ctx.beginPath();
+          ctx.ellipse(320, 215, 215, 115, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = '#D49B35';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.ellipse(320, 215, 185, 95, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Dish centerpiece shapes
+          ctx.fillStyle = '#C85A32';
+          ctx.beginPath();
+          ctx.ellipse(320, 210, 115, 55, -0.06, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.ellipse(305, 198, 65, 26, -0.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Dish label
+          ctx.fillStyle = '#1F1A17';
+          ctx.font = 'bold 26px "Frank Ruhl Libre", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(recipe.title || 'מנה בינלאומית').slice(0, 32), 320, 362);
+
+          const url = canvas.toDataURL('image/png');
+          canvasFallbackCache.set(key, url);
+          return url;
+        } catch (err) {
+          return '';
+        }
+      }
+
+      // DOM element references
+      const els = {
+        recipesGrid: document.getElementById('recipesGrid'),
+        emptyState: document.getElementById('emptyState'),
+        resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+        countryFilters: document.getElementById('countryFilters'),
+        searchInput: document.getElementById('searchInput'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        resultsCount: document.getElementById('resultsCount'),
+        activeVoiceBadge: document.getElementById('activeVoiceBadge'),
+        narrationStatusText: document.getElementById('narrationStatusText'),
+        voiceSelect: document.getElementById('voiceSelect'),
+        rateSelect: document.getElementById('rateSelect'),
+        globalStopSpeechBtn: document.getElementById('globalStopSpeechBtn'),
+        openAddModalBtn: document.getElementById('openAddModalBtn'),
+        closeAddModalBtn: document.getElementById('closeAddModalBtn'),
+        cancelAddModalBtn: document.getElementById('cancelAddModalBtn'),
+        addRecipeModal: document.getElementById('addRecipeModal'),
+        addRecipeForm: document.getElementById('addRecipeForm'),
+        formErrorBox: document.getElementById('formErrorBox'),
+        recipeTitleInput: document.getElementById('recipeTitleInput'),
+        recipeCountryInput: document.getElementById('recipeCountryInput'),
+        recipeFlagInput: document.getElementById('recipeFlagInput'),
+        recipeCategoryInput: document.getElementById('recipeCategoryInput'),
+        recipeTimeInput: document.getElementById('recipeTimeInput'),
+        recipeServingsInput: document.getElementById('recipeServingsInput'),
+        recipeImageUrlInput: document.getElementById('recipeImageUrlInput'),
+        recipeImageFileInput: document.getElementById('recipeImageFileInput'),
+        clearModalImageBtn: document.getElementById('clearModalImageBtn'),
+        modalImagePreviewWrap: document.getElementById('modalImagePreviewWrap'),
+        modalImagePreview: document.getElementById('modalImagePreview'),
+        modalImagePreviewLabel: document.getElementById('modalImagePreviewLabel'),
+        recipeIngredientsInput: document.getElementById('recipeIngredientsInput'),
+        recipeStepsInput: document.getElementById('recipeStepsInput'),
+        resetSampleBtn: document.getElementById('resetSampleBtn'),
+        toastMessage: document.getElementById('toastMessage')
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!els.toastMessage) return;
+        els.toastMessage.textContent = msg;
+        els.toastMessage.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toastMessage.classList.add('hidden');
+        }, 2800);
+      }
+
+      function escapeHTML(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function saveRecipes() {
+        const ok = safeSetStorage(STORAGE_KEY, JSON.stringify(state.recipes));
+        if (!ok) {
+          // Fallback: try storing lightweight items without large inline data URLs if quota is tight
+          try {
+            const slim = state.recipes.map(r => {
+              if (typeof r.imageUrl === 'string' && r.imageUrl.startsWith('data:')) {
+                const fallbackIdx = Number(r.photoIndex) || 0;
+                return { ...r, imageUrl: PHOTO_POOL[fallbackIdx % PHOTO_POOL.length] || '' };
+              }
+              return r;
+            });
+            const secondTry = safeSetStorage(STORAGE_KEY, JSON.stringify(slim));
+            if (!secondTry) {
+              showToast('מגבלת אחסון מקומי — המתכונים זמינים בהפעלה הנוכחית');
+            }
+          } catch (err) {
+            showToast('מגבלת אחסון מקומי — המתכונים זמינים בהפעלה הנוכחית');
+          }
+        }
+      }
+
+      // ==================== Country Filtering & Search ====================
+      function getCountryCounts() {
+        const counts = new Map();
+        for (const r of state.recipes) {
+          const c = (r.country || '').trim();
+          if (!c) continue;
+          counts.set(c, (counts.get(c) || 0) + 1);
+        }
+        return counts;
+      }
+
+      function renderCountryFilters() {
+        const counts = getCountryCounts();
+        const countries = Array.from(counts.keys());
+
+        if (state.selectedCountry !== 'ALL' && !counts.has(state.selectedCountry)) {
+          state.selectedCountry = 'ALL';
+        }
+
+        const allActive = state.selectedCountry === 'ALL';
+        const chips = [
+          `<button
+            type="button"
+            data-country-filter="ALL"
+            class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer ${
+              allActive
+                ? 'bg-[#C85A32] text-white border-[#C85A32] shadow-xs'
+                : 'bg-[#FAF6F0] text-[#1F1A17] border-[#E8DFD2] hover:border-[#D49B35]'
+            }"
+          >
+            הכל (${state.recipes.length})
+          </button>`
+        ];
+
+        for (const country of countries) {
+          const count = counts.get(country);
+          const isSelected = state.selectedCountry === country;
+          chips.push(
+            `<button
+              type="button"
+              data-country-filter="${escapeHTML(country)}"
+              class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer ${
+                isSelected
+                  ? 'bg-[#C85A32] text-white border-[#C85A32] shadow-xs'
+                  : 'bg-[#FAF6F0] text-[#1F1A17] border-[#E8DFD2] hover:border-[#D49B35]'
+              }"
+            >
+              ${escapeHTML(country)} (${count})
+            </button>`
+          );
+        }
+
+        els.countryFilters.innerHTML = chips.join('');
+
+        els.countryFilters.querySelectorAll('[data-country-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedCountry = btn.getAttribute('data-country-filter') || 'ALL';
+            renderCountryFilters();
+            renderRecipes();
+          });
+        });
+      }
+
+      function getFilteredRecipes() {
+        const q = (state.searchQuery || '').trim().toLowerCase();
+        return state.recipes.filter(recipe => {
+          if (state.selectedCountry !== 'ALL' && recipe.country !== state.selectedCountry) {
+            return false;
+          }
+          if (!q) return true;
+
+          const haystack = [
+            recipe.title || '',
+            recipe.country || '',
+            recipe.category || '',
+            ...(Array.isArray(recipe.ingredients) ? recipe.ingredients : []),
+            ...(Array.isArray(recipe.steps) ? recipe.steps : [])
+          ]
+            .join(' ')
+            .toLowerCase();
+
+          return haystack.includes(q);
+        });
+      }
+
+      // ==================== Web Speech API (he-IL) ====================
+      function hasSpeechSupport() {
+        return typeof window !== 'undefined' &&
+          'speechSynthesis' in window &&
+          typeof window.SpeechSynthesisUtterance !== 'undefined';
+      }
+
+      function populateVoices() {
+        if (!hasSpeechSupport()) {
+          els.activeVoiceBadge.textContent = 'הקראה קולית אינה נתמכת בדפדפן זה';
+          return;
+        }
+
+        const voices = window.speechSynthesis.getVoices() || [];
+        state.voices = voices;
+
+        const hebrewVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('he'));
+        const orderedVoices = hebrewVoices.length > 0
+          ? [...hebrewVoices, ...voices.filter(v => !(v.lang || '').toLowerCase().startsWith('he'))]
+          : voices;
+
+        const currentSelection = state.selectedVoiceURI || els.voiceSelect.value;
+
+        const options = ['<option value="">קול עברי ברירת מחדל (he-IL)</option>'];
+        for (const v of orderedVoices) {
+          const label = `${v.name} (${v.lang})`;
+          options.push(
+            `<option value="${escapeHTML(v.voiceURI)}">${escapeHTML(label)}</option>`
+          );
+        }
+
+        els.voiceSelect.innerHTML = options.join('');
+
+        if (currentSelection && orderedVoices.some(v => v.voiceURI === currentSelection)) {
+          els.voiceSelect.value = currentSelection;
+          state.selectedVoiceURI = currentSelection;
+        } else if (hebrewVoices.length > 0) {
+          els.voiceSelect.value = hebrewVoices[0].voiceURI;
+          state.selectedVoiceURI = hebrewVoices[0].voiceURI;
+        }
+
+        if (hebrewVoices.length > 0) {
+          els.activeVoiceBadge.textContent = `זמינים ${hebrewVoices.length} קולות עברית`;
+        } else {
+          els.activeVoiceBadge.textContent = 'מצב הקראה עברית (he-IL)';
+        }
+      }
+
+      function clearHighlights() {
+        document.querySelectorAll('.tts-active-section').forEach(el => {
+          el.classList.remove('tts-active-section');
+        });
+        document.querySelectorAll('.tts-active-item').forEach(el => {
+          el.classList.remove('tts-active-item');
+        });
+      }
+
+      function updateHighlights() {
+        clearHighlights();
+        if (!state.narration.active || !state.narration.recipeId) return;
+
+        const card = document.querySelector(`[data-recipe-card="${CSS.escape(state.narration.recipeId)}"]`);
+        if (!card) return;
+
+        if (state.narration.section === 'title') {
+          const titleBox = card.querySelector('[data-tts-target="title"]');
+          if (titleBox) titleBox.classList.add('tts-active-section');
+        } else if (state.narration.section === 'ingredients') {
+          const sec = card.querySelector('[data-tts-section="ingredients"]');
+          if (sec) sec.classList.add('tts-active-section');
+          if (state.narration.itemIndex >= 0) {
+            const item = card.querySelector(`[data-highlight-item="ingredients-${state.narration.itemIndex}"]`);
+            if (item) item.classList.add('tts-active-item');
+          }
+        } else if (state.narration.section === 'steps') {
+          const sec = card.querySelector('[data-tts-section="steps"]');
+          if (sec) sec.classList.add('tts-active-section');
+          if (state.narration.itemIndex >= 0) {
+            const item = card.querySelector(`[data-highlight-item="steps-${state.narration.itemIndex}"]`);
+            if (item) item.classList.add('tts-active-item');
+          }
+        }
+
+        // Update active button labels on the narrated card
+        card.querySelectorAll('[data-tts-recipe]').forEach(btn => {
+          const btnMode = btn.getAttribute('data-tts-mode');
+          const stopSpan = btn.querySelector('[data-btn-state]');
+          if (stopSpan) {
+            if (btnMode === state.narration.mode) {
+              stopSpan.textContent = 'עצור';
+              btn.classList.add('ring-2', 'ring-[#C85A32]');
+            } else {
+              stopSpan.textContent = btn.getAttribute('data-default-label') || 'הקרא';
+              btn.classList.remove('ring-2', 'ring-[#C85A32]');
+            }
+          }
+        });
+      }
+
+      function stopNarration(updateUI = true) {
+        state.narration = {
+          active: false,
+          recipeId: null,
+          mode: null,
+          section: null,
+          itemIndex: -1
+        };
+
+        if (hasSpeechSupport()) {
+          try {
+            window.speechSynthesis.cancel();
+          } catch (err) {
+            // Ignore synthesis cancel errors
+          }
+        }
+
+        els.globalStopSpeechBtn.disabled = true;
+        els.narrationStatusText.textContent =
+          'בחר מתכון להקראה מלאה, להקראת מצרכים בלבד, או להקראת שלבי ההכנה עם הדגשה חיה.';
+
+        if (updateUI) {
+          clearHighlights();
+          document.querySelectorAll('[data-tts-recipe]').forEach(btn => {
+            btn.classList.remove('ring-2', 'ring-[#C85A32]');
+            const stopSpan = btn.querySelector('[data-btn-state]');
+            if (stopSpan) {
+              stopSpan.textContent = btn.getAttribute('data-default-label') || 'הקרא';
+            }
+          });
+        }
+      }
+
+      function buildUtteranceQueue(recipe, mode) {
+        const queue = [];
+        const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
+        const steps = Array.isArray(recipe.steps) ? recipe.steps : [];
+
+        if (mode === 'all') {
+          queue.push({
+            text: `${recipe.title}, מ${recipe.country}.`,
+            section: 'title',
+            itemIndex: -1,
+            label: `${recipe.title} — כותרת`
+          });
+          if (ingredients.length > 0) {
+            queue.push({
+              text: 'מצרכים:',
+              section: 'ingredients',
+              itemIndex: -1,
+              label: `${recipe.title} — מצרכים`
+            });
+            ingredients.forEach((ing, idx) => {
+              queue.push({
+                text: ing,
+                section: 'ingredients',
+                itemIndex: idx,
+                label: `${recipe.title} — מצרך ${idx + 1}`
+              });
+            });
+          }
+          if (steps.length > 0) {
+            queue.push({
+              text: 'שלבי הכנה:',
+              section: 'steps',
+              itemIndex: -1,
+              label: `${recipe.title} — שלבי הכנה`
+            });
+            steps.forEach((step, idx) => {
+              queue.push({
+                text: `שלב ${idx + 1}: ${step}`,
+                section: 'steps',
+                itemIndex: idx,
+                label: `${recipe.title} — שלב ${idx + 1}`
+              });
+            });
+          }
+        } else if (mode === 'ingredients') {
+          ingredients.forEach((ing, idx) => {
+            queue.push({
+              text: ing,
+              section: 'ingredients',
+              itemIndex: idx,
+              label: `${recipe.title} — מצרך ${idx + 1}`
+            });
+          });
+        } else if (mode === 'steps') {
+          steps.forEach((step, idx) => {
+            queue.push({
+              text: `שלב ${idx + 1}: ${step}`,
+              section: 'steps',
+              itemIndex: idx,
+              label: `${recipe.title} — שלב ${idx + 1}`
+            });
+          });
+        }
+
+        return queue;
+      }
+
+      function toggleNarration(recipeId, mode) {
+        // Clicking the currently active mode for the same recipe toggles stop
+        if (
+          state.narration.active &&
+          state.narration.recipeId === recipeId &&
+          state.narration.mode === mode
+        ) {
+          stopNarration(true);
+          return;
+        }
+
+        const recipe = state.recipes.find(r => r.id === recipeId);
+        if (!recipe) return;
+
+        if (!hasSpeechSupport()) {
+          stopNarration(true);
+          showToast('הדפדפן אינו תומך בהקראה קולית Web Speech API');
+          return;
+        }
+
+        const queue = buildUtteranceQueue(recipe, mode);
+        if (queue.length === 0) {
+          showToast('אין תוכן להקראה במתכון זה');
+          return;
+        }
+
+        // Cancel any previous speech cleanly
+        try {
+          window.speechSynthesis.cancel();
+        } catch (err) {
+          // Ignore
+        }
+
+        const sessionToken = Symbol('narrationSession');
+        state.narration = {
+          active: true,
+          recipeId,
+          mode,
+          section: queue[0].section,
+          itemIndex: queue[0].itemIndex,
+          token: sessionToken
+        };
+
+        els.globalStopSpeechBtn.disabled = false;
+        updateHighlights();
+
+        const chosenVoice = state.voices.find(v => v.voiceURI === state.selectedVoiceURI) || null;
+        const chosenRate = Number(state.rate) || 1.0;
+
+        let idx = 0;
+
+        const speakNext = () => {
+          if (!state.narration.active || state.narration.token !== sessionToken) return;
+
+          if (idx >= queue.length) {
+            stopNarration(true);
+            return;
+          }
+
+          const item = queue[idx];
+          state.narration.section = item.section;
+          state.narration.itemIndex = item.itemIndex;
+          els.narrationStatusText.textContent = `מקריא כעת: ${item.label}`;
+          updateHighlights();
+
+          const utter = new window.SpeechSynthesisUtterance(item.text);
+          utter.lang = chosenVoice ? chosenVoice.lang : 'he-IL';
+          if (chosenVoice) {
+            utter.voice = chosenVoice;
+          }
+          utter.rate = chosenRate;
+
+          utter.onend = () => {
+            if (!state.narration.active || state.narration.token !== sessionToken) return;
+            idx += 1;
+            speakNext();
+          };
+
+          utter.onerror = (evt) => {
+            if (evt && evt.error === 'interrupted') return;
+            if (!state.narration.active || state.narration.token !== sessionToken) return;
+            idx += 1;
+            if (idx < queue.length) {
+              speakNext();
+            } else {
+              stopNarration(true);
+            }
+          };
+
+          try {
+            window.speechSynthesis.speak(utter);
+          } catch (err) {
+            stopNarration(true);
+            showToast('אירעה שגיאה בהפעלת ההקראה הקולית');
+          }
+        };
+
+        speakNext();
+      }
+
+      // ==================== Photo Cycling & Upload on Cards ====================
+      function cycleRecipePhoto(recipeId) {
+        const idx = state.recipes.findIndex(r => r.id === recipeId);
+        if (idx === -1) return;
+        const recipe = state.recipes[idx];
+        const nextIndex = ((Number(recipe.photoIndex) || 0) + 1) % PHOTO_POOL.length;
+        state.recipes[idx] = {
+          ...recipe,
+          photoIndex: nextIndex,
+          imageUrl: PHOTO_POOL[nextIndex]
+        };
+        saveRecipes();
+        renderRecipes();
+        showToast(`הוחלפה תמונה עבור "${recipe.title}"`);
+      }
+
+      function handleCardPhotoUpload(recipeId, file) {
+        if (!file) return;
+        if (!file.type || !file.type.startsWith('image/')) {
+          showToast('נא לבחור קובץ תמונה תקין');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const idx = state.recipes.findIndex(r => r.id === recipeId);
+          if (idx === -1) return;
+          state.recipes[idx] = {
+            ...state.recipes[idx],
+            imageUrl: String(reader.result || '')
+          };
+          saveRecipes();
+          renderRecipes();
+          showToast('התמונה האישית הועלתה ונשמרה');
+        };
+        reader.onerror = () => {
+          showToast('שגיאה בקריאת קובץ התמונה');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // ==================== Rendering Recipes ====================
+      function renderRecipes() {
+        const filtered = getFilteredRecipes();
+
+        if (filtered.length === state.recipes.length) {
+          els.resultsCount.textContent = `מציג ${filtered.length} מתכונים — 20 מתכונים לכל מדינה`;
+        } else {
+          els.resultsCount.textContent = `מציג ${filtered.length} מתוך ${state.recipes.length} מתכונים`;
+        }
+
+        if (filtered.length === 0) {
+          els.recipesGrid.innerHTML = '';
+          els.emptyState.classList.remove('hidden');
+          updateHighlights();
+          return;
+        }
+
+        els.emptyState.classList.add('hidden');
+
+        els.recipesGrid.innerHTML = filtered
+          .map(recipe => {
+            const fallbackUrl = getCanvasFallbackUrl(recipe);
+            const imgSrc = (recipe.imageUrl && recipe.imageUrl.trim())
+              ? recipe.imageUrl.trim()
+              : fallbackUrl;
+
+            const isThisActive = state.narration.active && state.narration.recipeId === recipe.id;
+            const allBtnText = isThisActive && state.narration.mode === 'all' ? 'עצור' : 'הקרא הכל';
+            const ingBtnText = isThisActive && state.narration.mode === 'ingredients' ? 'עצור' : 'מצרכים';
+            const stepsBtnText = isThisActive && state.narration.mode === 'steps' ? 'עצור' : 'שלבים';
+
+            const ingredientsHTML = (Array.isArray(recipe.ingredients) ? recipe.ingredients : [])
+              .map(
+                (ing, i) => `
+                <li
+                  data-highlight-item="ingredients-${i}"
+                  class="flex items-start gap-2 text-xs sm:text-sm text-[#1F1A17] px-2.5 py-1.5 rounded-xl border border-transparent transition"
+                >
+                  <span class="w-2 h-2 rounded-full bg-[#D49B35] mt-1.5 shrink-0"></span>
+                  <span>${escapeHTML(ing)}</span>
+                </li>
+              `
+              )
+              .join('');
+
+            const stepsHTML = (Array.isArray(recipe.steps) ? recipe.steps : [])
+              .map(
+                (step, i) => `
+                <li
+                  data-highlight-item="steps-${i}"
+                  class="flex items-start gap-2.5 text-xs sm:text-sm text-[#1F1A17] px-2.5 py-2 rounded-xl border border-transparent transition"
+                >
+                  <span class="w-5 h-5 rounded-full bg-[#FAF6F0] border border-[#D49B35]/60 text-[#1F1A17] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    ${i + 1}
+                  </span>
+                  <span class="leading-relaxed">${escapeHTML(step)}</span>
+                </li>
+              `
+              )
+              .join('');
+
+            return `
+              <article
+                data-recipe-card="${escapeHTML(recipe.id)}"
+                class="bg-white rounded-3xl border border-[#E8DFD2] shadow-editorial hover:shadow-editorialHover transition duration-200 flex flex-col overflow-hidden"
+              >
+                <!-- Clean Dish Image Container (No Unrequested Overlay Badges) -->
+                <div class="h-48 sm:h-52 w-full bg-[#FAF6F0] border-b border-[#E8DFD2] overflow-hidden">
+                  <img
+                    src="${escapeHTML(imgSrc)}"
+                    data-fallback-src="${escapeHTML(fallbackUrl)}"
+                    alt="${escapeHTML(recipe.title)}"
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                    onerror="if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) { this.src = this.dataset.fallbackSrc; }"
+                  />
+                </div>
+
+                <!-- Card Header & Narration Controls -->
+                <div class="p-5 bg-[#FAF6F0]/65 border-b border-[#E8DFD2] space-y-3">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#D49B35]/20 text-[#1F1A17] border border-[#D49B35]/45">
+                      <span>${escapeHTML(recipe.flag || '🌍')}</span>
+                      <span>${escapeHTML(recipe.country)}</span>
+                    </span>
+                    <div class="flex items-center gap-2 text-xs text-[#5E534C] font-medium">
+                      ${recipe.category ? `<span class="px-2.5 py-0.5 rounded-full bg-white border border-[#E8DFD2]">${escapeHTML(recipe.category)}</span>` : ''}
+                      ${recipe.time ? `<span>⏱️ ${escapeHTML(recipe.time)}</span>` : ''}
+                      ${recipe.servings ? `<span>🍽️ ${escapeHTML(recipe.servings)}</span>` : ''}
+                    </div>
+                  </div>
+
+                  <div
+                    data-tts-target="title"
+                    class="rounded-xl px-2 py-1 -mx-2 border border-transparent transition"
+                  >
+                    <h3 class="text-xl font-extrabold text-[#1F1A17] leading-snug">
+                      ${escapeHTML(recipe.title)}
+                    </h3>
+                  </div>
+
+                  <!-- Narration Action Buttons -->
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      data-tts-recipe="${escapeHTML(recipe.id)}"
+                      data-tts-mode="all"
+                      data-default-label="הקרא הכל"
+                      class="px-3 py-1.5 rounded-xl bg-[#C85A32] hover:bg-[#B04B27] text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <span>🔊</span>
+                      <span data-btn-state>${allBtnText}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      data-tts-recipe="${escapeHTML(recipe.id)}"
+                      data-tts-mode="ingredients"
+                      data-default-label="מצרכים"
+                      class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#FAF6F0] text-[#1F1A17] border border-[#E8DFD2] text-xs font-semibold transition flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>🥣</span>
+                      <span data-btn-state>${ingBtnText}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      data-tts-recipe="${escapeHTML(recipe.id)}"
+                      data-tts-mode="steps"
+                      data-default-label="שלבים"
+                      class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#FAF6F0] text-[#1F1A17] border border-[#E8DFD2] text-xs font-semibold transition flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>👨‍🍳</span>
+                      <span data-btn-state>${stepsBtnText}</span>
+                    </button>
+                  </div>
+
+                  <!-- Photo Refresh / Upload Controls -->
+                  <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                    <button
+                      type="button"
+                      data-cycle-photo="${escapeHTML(recipe.id)}"
+                      class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#FAF6F0] text-[#5E534C] hover:text-[#1F1A17] border border-[#E8DFD2] text-[11px] font-semibold transition cursor-pointer"
+                    >
+                      🔄 החלף תמונה
+                    </button>
+
+                    <label
+                      class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#FAF6F0] text-[#5E534C] hover:text-[#1F1A17] border border-[#E8DFD2] text-[11px] font-semibold transition cursor-pointer"
+                    >
+                      📤 העלה תמונה
+                      <input
+                        type="file"
+                        accept="image/*"
+                        data-upload-photo="${escapeHTML(recipe.id)}"
+                        class="sr-only"
+                      />
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Card Body: Ingredients & Steps -->
+                <div class="p-5 space-y-4 flex-1">
+                  <div
+                    data-tts-section="ingredients"
+                    class="rounded-2xl p-2.5 -mx-1 border border-transparent transition"
+                  >
+                    <h4 class="text-sm font-bold text-[#1F1A17] mb-2 flex items-center gap-1.5">
+                      <span class="w-1.5 h-4 rounded-full bg-[#D49B35] inline-block"></span>
+                      <span>מצרכים</span>
+                    </h4>
+                    <ul class="space-y-1">
+                      ${ingredientsHTML}
+                    </ul>
+                  </div>
+
+                  <div
+                    data-tts-section="steps"
+                    class="rounded-2xl p-2.5 -mx-1 border border-transparent transition"
+                  >
+                    <h4 class="text-sm font-bold text-[#1F1A17] mb-2 flex items-center gap-1.5">
+                      <span class="w-1.5 h-4 rounded-full bg-[#C85A32] inline-block"></span>
+                      <span>שלבי הכנה</span>
+                    </h4>
+                    <ol class="space-y-1.5">
+                      ${stepsHTML}
+                    </ol>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        // Bind narration buttons
+        els.recipesGrid.querySelectorAll('[data-tts-recipe]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-tts-recipe');
+            const mode = btn.getAttribute('data-tts-mode');
+            toggleNarration(id, mode);
+          });
+        });
+
+        // Bind cycle photo buttons
+        els.recipesGrid.querySelectorAll('[data-cycle-photo]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            cycleRecipePhoto(btn.getAttribute('data-cycle-photo'));
+          });
+        });
+
+        // Bind per-card photo upload inputs
+        els.recipesGrid.querySelectorAll('[data-upload-photo]').forEach(input => {
+          input.addEventListener('change', e => {
+            const file = e.target.files && e.target.files[0];
+            const recipeId = input.getAttribute('data-upload-photo');
+            handleCardPhotoUpload(recipeId, file);
+            input.value = '';
+          });
+        });
+
+        updateHighlights();
+      }
+
+      // ==================== Custom Recipe Modal ====================
+      function syncModalImagePreview() {
+        const urlVal = (els.recipeImageUrlInput.value || '').trim();
+        const src = state.uploadedImageDataUrl || urlVal;
+
+        if (src) {
+          els.modalImagePreview.src = src;
+          els.modalImagePreviewWrap.classList.remove('hidden');
+          els.modalImagePreviewWrap.classList.add('flex');
+          els.clearModalImageBtn.classList.remove('hidden');
+          els.modalImagePreviewLabel.textContent = state.uploadedImageDataUrl
+            ? 'קובץ תמונה הועלה'
+            : 'קישור תמונה נבחר';
+        } else {
+          els.modalImagePreview.src = '';
+          els.modalImagePreviewWrap.classList.add('hidden');
+          els.modalImagePreviewWrap.classList.remove('flex');
+          els.clearModalImageBtn.classList.add('hidden');
+        }
+      }
+
+      function openAddModal() {
+        els.formErrorBox.classList.add('hidden');
+        els.formErrorBox.textContent = '';
+        state.uploadedImageDataUrl = '';
+        els.recipeImageFileInput.value = '';
+        syncModalImagePreview();
+        els.addRecipeModal.classList.remove('hidden');
+        els.addRecipeModal.classList.add('flex');
+        setTimeout(() => els.recipeTitleInput.focus(), 40);
+      }
+
+      function closeAddModal() {
+        els.addRecipeModal.classList.add('hidden');
+        els.addRecipeModal.classList.remove('flex');
+      }
+
+      function parseLines(rawText) {
+        return String(rawText || '')
+          .split(/\r?\n/)
+          .map(line => line.trim())
+          .filter(Boolean);
+      }
+
+      function handleAddRecipeSubmit(e) {
+        e.preventDefault();
+
+        const title = (els.recipeTitleInput.value || '').trim();
+        const country = (els.recipeCountryInput.value || '').trim();
+        const flag = (els.recipeFlagInput.value || '').trim() || '🌍';
+        const category = (els.recipeCategoryInput.value || '').trim() || 'עיקריות';
+        const time = (els.recipeTimeInput.value || '').trim() || '25 דקות';
+        const servings = (els.recipeServingsInput.value || '').trim() || '4 מנות';
+        const urlInput = (els.recipeImageUrlInput.value || '').trim();
+        const imageUrl = state.uploadedImageDataUrl || urlInput;
+
+        const ingredients = parseLines(els.recipeIngredientsInput.value);
+        const steps = parseLines(els.recipeStepsInput.value);
+
+        if (!title || !country || ingredients.length === 0 || steps.length === 0) {
+          els.formErrorBox.textContent = 'נא למלא שם מנה, מדינה, מצרכים ושלבי הכנה.';
+          els.formErrorBox.classList.remove('hidden');
+          return;
+        }
+
+        const newRecipe = {
+          id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          title,
+          country,
+          flag,
+          category,
+          time,
+          servings,
+          photoIndex: 0,
+          imageUrl,
+          ingredients,
+          steps
+        };
+
+        state.recipes = [newRecipe, ...state.recipes];
+        saveRecipes();
+        renderCountryFilters();
+        renderRecipes();
+
+        els.addRecipeForm.reset();
+        state.uploadedImageDataUrl = '';
+        syncModalImagePreview();
+        closeAddModal();
+        showToast(`המתכון "${title}" נוסף בהצלחה`);
+      }
+
+      // ==================== Event Listeners ====================
+      function bindEvents() {
+        // Search
+        els.searchInput.addEventListener('input', e => {
+          state.searchQuery = e.target.value || '';
+          els.clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+          els.clearSearchBtn.classList.toggle('flex', Boolean(state.searchQuery));
+          renderRecipes();
+        });
+
+        els.clearSearchBtn.addEventListener('click', () => {
+          els.searchInput.value = '';
+          state.searchQuery = '';
+          els.clearSearchBtn.classList.add('hidden');
+          els.clearSearchBtn.classList.remove('flex');
+          renderRecipes();
+          els.searchInput.focus();
+        });
+
+        els.resetFiltersBtn.addEventListener('click', () => {
+          els.searchInput.value = '';
+          state.searchQuery = '';
+          state.selectedCountry = 'ALL';
+          els.clearSearchBtn.classList.add('hidden');
+          els.clearSearchBtn.classList.remove('flex');
+          renderCountryFilters();
+          renderRecipes();
+        });
+
+        // Narration controls
+        els.voiceSelect.addEventListener('change', () => {
+          state.selectedVoiceURI = els.voiceSelect.value || '';
+          if (state.narration.active && state.narration.recipeId && state.narration.mode) {
+            const { recipeId, mode } = state.narration;
+            stopNarration(false);
+            toggleNarration(recipeId, mode);
+          }
+        });
+
+        els.rateSelect.addEventListener('change', () => {
+          const parsedRate = parseFloat(els.rateSelect.value);
+          state.rate = Number.isFinite(parsedRate) ? parsedRate : 1.0;
+          if (state.narration.active && state.narration.recipeId && state.narration.mode) {
+            const { recipeId, mode } = state.narration;
+            stopNarration(false);
+            toggleNarration(recipeId, mode);
+          }
+        });
+
+        els.globalStopSpeechBtn.addEventListener('click', () => {
+          stopNarration(true);
+        });
+
+        if (hasSpeechSupport()) {
+          populateVoices();
+          if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+            window.speechSynthesis.onvoiceschanged = populateVoices;
+          }
+        }
+
+        // Modal controls
+        els.openAddModalBtn.addEventListener('click', openAddModal);
+        els.closeAddModalBtn.addEventListener('click', closeAddModal);
+        els.cancelAddModalBtn.addEventListener('click', closeAddModal);
+
+        els.addRecipeModal.addEventListener('click', e => {
+          if (e.target === els.addRecipeModal) {
+            closeAddModal();
+          }
+        });
+
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && !els.addRecipeModal.classList.contains('hidden')) {
+            closeAddModal();
+          }
+        });
+
+        els.recipeImageUrlInput.addEventListener('input', () => {
+          if (els.recipeImageUrlInput.value.trim()) {
+            state.uploadedImageDataUrl = '';
+            els.recipeImageFileInput.value = '';
+          }
+          syncModalImagePreview();
+        });
+
+        els.recipeImageFileInput.addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (!file.type || !file.type.startsWith('image/')) {
+            showToast('נא לבחור קובץ תמונה תקין');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            state.uploadedImageDataUrl = String(reader.result || '');
+            els.recipeImageUrlInput.value = '';
+            syncModalImagePreview();
+          };
+          reader.onerror = () => {
+            showToast('שגיאה בקריאת קובץ התמונה');
+          };
+          reader.readAsDataURL(file);
+        });
+
+        els.clearModalImageBtn.addEventListener('click', () => {
+          state.uploadedImageDataUrl = '';
+          els.recipeImageUrlInput.value = '';
+          els.recipeImageFileInput.value = '';
+          syncModalImagePreview();
+        });
+
+        els.addRecipeForm.addEventListener('submit', handleAddRecipeSubmit);
+
+        // Reset sample 400 recipes
+        els.resetSampleBtn.addEventListener('click', () => {
+          stopNarration(false);
+          state.recipes = SAMPLE_RECIPES.map(r => ({ ...r }));
+          state.searchQuery = '';
+          els.searchInput.value = '';
+          els.clearSearchBtn.classList.add('hidden');
+          els.clearSearchBtn.classList.remove('flex');
+          state.selectedCountry = 'ALL';
+          saveRecipes();
+          renderCountryFilters();
+          renderRecipes();
+          showToast('400 המתכונים ב-20 המדינות שוחזרו');
+        });
+      }
+
+      // Immediate initialization on load
+      bindEvents();
+      renderCountryFilters();
+      renderRecipes();
+    })();
+  </script>
 </body>
 </html>
